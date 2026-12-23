@@ -41,7 +41,7 @@ class UnityMarkdown(MarkdownConverter):
         for br in clone.find_all("br"):
             br.replace_with("\n")
         raw = clone.get_text("", strip=False).strip("\n")
-        fence = "\`" * max(3, max((len(m.group(0)) + 1 for m in re.finditer(r"\`+", raw)), default=3))
+        fence = chr(96) * max(3, max((len(m.group(0)) + 1 for m in re.finditer(chr(96) + "+", raw)), default=3))
         return "\n\n" + fence + language + "\n" + raw + "\n" + fence + "\n\n"
 
 def source_pages():
