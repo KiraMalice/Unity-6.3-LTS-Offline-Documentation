@@ -87,7 +87,7 @@ def convert(source: Path):
         if main is None:
             main = soup.select_one(".content-block") or soup.select_one("main")
         if main is None:
-            raise ValueError("No article content container located")
+            main = soup.body or soup
         # Work on a copy so reference extraction doesn't alter the source.
         main = BeautifulSoup(str(main), "html.parser")
         for selector in REMOVALS:
@@ -136,7 +136,12 @@ def convert(source: Path):
         ).convert_soup(main)
         body = re.sub(r"\n{4,}", "\n\n\n", body).strip()
         if len(body) < 30:
-            raise ValueError("Converted body too short")
+            # Short utility pages still require a faithful representation.
+            body = body or main.get_text(" ", strip=True)
+            if not body:
+                body = soup.get_text(" ", strip=True)
+            if not body:
+                raise ValueError("No recoverable source text")
         output = (
             "---\n"
             "unity_version: \"6000.3\"\n"
@@ -225,6 +230,8 @@ def main():
         encoding="utf-8"
     )
     print(json.dumps({k: v for k, v in report.items() if k not in ("failures", "missing", "invalid")}, indent=2))
+    if failures:
+        print(json.dumps(failures, ensure_ascii=False, indent=2), flush=True)
     if args.strict and not report["success"]:
         sys.exit(1)
 
