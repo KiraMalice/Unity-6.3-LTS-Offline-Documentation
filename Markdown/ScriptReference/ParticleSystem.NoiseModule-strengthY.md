@@ -1,0 +1,78 @@
+---
+unity_version: "6000.3"
+documentation_set: "ScriptReference"
+source_html: "ScriptReference/ParticleSystem.NoiseModule-strengthY.html"
+source_url: "https://docs.unity3d.com/6000.3/Documentation/ScriptReference/ParticleSystem.NoiseModule-strengthY.html"
+source_sha256: 3e7637e7203ef6e5f8c440a30d597635a844dbf4c2b134d18b038eb5571f0073
+---
+
+# [ParticleSystem.NoiseModule](ParticleSystem.NoiseModule.md).strengthY
+
+[Switch to Manual](../Manual/class-ParticleSystem.md "Go to ParticleSystem Component in the Manual")
+
+## Declaration
+
+```csharp
+public ParticleSystem.MinMaxCurve strengthY;
+```
+
+### Description
+
+Define the strength of the effect on the y-axis, when using the [ParticleSystem.NoiseModule.separateAxes](ParticleSystem.NoiseModule-separateAxes.md) option.
+
+Additional resources: [MinMaxCurve](ParticleSystem.MinMaxCurve.md).
+
+```csharp
+using UnityEngine;
+using System.Collections;
+
+[RequireComponent(typeof(ParticleSystem))]
+public class ExampleClass : MonoBehaviour
+{
+    private ParticleSystem ps;
+    public float hSliderValueStrengthX = 1.0f;
+    public float hSliderValueStrengthY = 1.0f;
+    public float hSliderValueStrengthZ = 1.0f;
+
+    void Start()
+    {
+        ps = GetComponent<ParticleSystem>();
+
+        var noise = ps.noise;
+        noise.enabled = true;
+        noise.separateAxes = true;
+
+        // Set color by speed, to demonstrate the effects of the Noise Module
+        var colorBySpeed = ps.colorBySpeed;
+        colorBySpeed.enabled = true;
+
+        Gradient gradient = new Gradient();
+        gradient.SetKeys(
+            new GradientColorKey[] { new GradientColorKey(Color.green, 0.0f), new GradientColorKey(Color.red, 1.0f) },
+            new GradientAlphaKey[] { new GradientAlphaKey(1.0f, 0.0f), new GradientAlphaKey(1.0f, 1.0f) }
+        );
+
+        colorBySpeed.color = new ParticleSystem.MinMaxGradient(gradient);
+        colorBySpeed.range = new Vector2(3.0f, 7.0f);
+    }
+
+    void Update()
+    {
+        var noise = ps.noise;
+        noise.strengthX = hSliderValueStrengthX;
+        noise.strengthY = hSliderValueStrengthY;
+        noise.strengthZ = hSliderValueStrengthZ;
+    }
+
+    void OnGUI()
+    {
+        GUI.Label(new Rect(25, 40, 100, 30), "Strength X");
+        GUI.Label(new Rect(25, 80, 100, 30), "Strength Y");
+        GUI.Label(new Rect(25, 120, 100, 30), "Strength Z");
+
+        hSliderValueStrengthX = GUI.HorizontalSlider(new Rect(135, 45, 100, 30), hSliderValueStrengthX, 0.0f, 5.0f);
+        hSliderValueStrengthY = GUI.HorizontalSlider(new Rect(135, 85, 100, 30), hSliderValueStrengthY, 0.0f, 5.0f);
+        hSliderValueStrengthZ = GUI.HorizontalSlider(new Rect(135, 125, 100, 30), hSliderValueStrengthZ, 0.0f, 5.0f);
+    }
+}
+```

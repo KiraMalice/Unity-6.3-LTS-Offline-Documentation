@@ -1,0 +1,42 @@
+---
+unity_version: "6000.3"
+documentation_set: "ScriptReference"
+source_html: "ScriptReference/AndroidJavaRunnable.html"
+source_url: "https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AndroidJavaRunnable.html"
+source_sha256: aff7d15bdf3b83d89e4ce9aa15f1d0aa16851818073359c960d7ab941c1812be
+---
+
+# AndroidJavaRunnable
+
+## Declaration
+
+```csharp
+public delegate void AndroidJavaRunnable();
+```
+
+### Description
+
+AndroidJavaRunnable is the Unity representation of a java.lang.Runnable object.
+
+Note that this is a delegate. As such, a new java.lang.reflect.Proxy object is created every time it is passed as an argument to Java. This means that passing a variable of AndroidJavaRunnable type to Java multiple times results in a new Java object each time with different hash code values. It also means that calling `equals()` on the Java object created as a representation of an AndroidJavaRunnable variable always returns false, even when compared to itself.
+
+```csharp
+using UnityEngine;
+using System.Collections;
+
+public class ExampleClass : MonoBehaviour
+{
+    // Pass execution context over to the Java UI thread.
+    void Start()
+    {
+        AndroidJavaClass unityPlayer = new AndroidJavaClass("com.unity3d.player.UnityPlayer");
+        AndroidJavaObject activity = unityPlayer.GetStatic<AndroidJavaObject>("currentActivity");
+        activity.Call("runOnUiThread", new AndroidJavaRunnable(runOnUiThread));
+    }
+
+    void runOnUiThread()
+    {
+        Debug.Log("I'm running on the Java UI thread!");
+    }
+}
+```

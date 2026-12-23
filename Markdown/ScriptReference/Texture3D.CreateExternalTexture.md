@@ -1,0 +1,55 @@
+---
+unity_version: "6000.3"
+documentation_set: "ScriptReference"
+source_html: "ScriptReference/Texture3D.CreateExternalTexture.html"
+source_url: "https://docs.unity3d.com/6000.3/Documentation/ScriptReference/Texture3D.CreateExternalTexture.html"
+source_sha256: 504f12613cb4ef172157a91571bbd9890ffe84190fabfc43f83e23f5048978bc
+---
+
+# [Texture3D](Texture3D.md).CreateExternalTexture
+
+[Switch to Manual](../Manual/class-Texture3D.md "Go to Texture3D Component in the Manual")
+
+## Declaration
+
+```csharp
+public static Texture3D CreateExternalTexture(int width,
+int height,
+int depth,
+TextureFormat format,
+bool mipChain,
+IntPtr nativeTex);
+```
+
+### Parameters
+
+| Parameter | Description |
+| --- | --- |
+| nativeTex | Native 3D texture object. |
+| width | Width of texture in pixels. |
+| height | Height of texture in pixels. |
+| depth | Depth of texture in pixels. |
+| format | Format of underlying texture object. |
+| mipmap | Does the texture have mipmaps? |
+
+### Description
+
+Creates a Unity Texture out of an externally created native texture object.
+
+This function is mostly useful for [native code plugins](../Manual/native-plugin-interface.md) that create platform specific texture
+objects outside of Unity, and need to use these textures in Unity Scenes. It is also possible to create a texture in Unity and
+get a pointer to the underlying platform representation; see [Texture.GetNativeTexturePtr](Texture.GetNativeTexturePtr.md).  
+  
+Parameters passed to CreateExternalTexture should match what the texture actually is; and the underlying texture should be 3D.  
+  
+For **Direct3D**-like devices, the `nativeTex` parameter is a pointer to the underlying **Direct3D** base type, from which a texture can be created. They can be:  
+• **D3D11**: `ID3D11ShaderResourceView*` or `ID3D11Texture3D*`  
+• **D3D12**: `ID3D12Resource*`  
+  
+For **OpenGL**/**OpenGL ES**, the `nativeTex` parameter is a `GLuint`.  
+  
+For **Metal**, the `nativeTex` parameter is an `id<MTLTexture>`.  
+  
+For **Vulkan**, the `nativeTex` parameter is a `VkImage*`.  
+  
+Additional resources: [UpdateExternalTexture](Texture3D.UpdateExternalTexture.md), [Texture.GetNativeTexturePtr](Texture.GetNativeTexturePtr.md).

@@ -1,0 +1,32 @@
+---
+unity_version: "6000.3"
+documentation_set: "ScriptReference"
+source_html: "ScriptReference/WindZoneMode.html"
+source_url: "https://docs.unity3d.com/6000.3/Documentation/ScriptReference/WindZoneMode.html"
+source_sha256: 5117c730a9f59c5ef8cb035db648fee8d4fb8685e38b8a2b8fbce399bfd0a78f
+---
+
+# WindZoneMode
+
+enumeration
+
+## Declaration
+
+```csharp
+
+```
+
+### Description
+
+Modes a Wind Zone can have, either Spherical or Directional.
+
+You can have more than one Spherical Wind Zone in a Scene, but it does not make much
+sense to have more than one Directional Wind Zone in your Scene as it affects
+the whole Scene. This Wind Zone Mode is used by the [WindZone.mode](WindZone-mode.md) member.
+
+### Properties
+
+| Property | Description |
+| --- | --- |
+| [Directional](WindZoneMode.Directional.md) | Wind zone affects the entire Scene in one direction. |
+| [Spherical](WindZoneMode.Spherical.md) | Wind zone only has an effect inside the radius, and has a falloff from the center towards the edge. |

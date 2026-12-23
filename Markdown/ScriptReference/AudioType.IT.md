@@ -1,0 +1,67 @@
+---
+unity_version: "6000.3"
+documentation_set: "ScriptReference"
+source_html: "ScriptReference/AudioType.IT.html"
+source_url: "https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AudioType.IT.html"
+source_sha256: 16bee7c23342e3eaebee3e7a7533df227389544bb53bc16cf40365e15ac82dfd
+---
+
+# [AudioType](AudioType.md).IT
+
+## Declaration
+
+```csharp
+
+```
+
+### Description
+
+The audio file you want to stream has the Impulse Tracker (IT) audio file format.
+
+Use this enumeration value to ensure the format type of the audio file has the IT audio file format. Use this audio type for audio files with the extension .it. If the audio file has a different format, Unity might not play the audio correctly.
+
+```csharp
+// This script streams an IT audio file from the web. 
+// First though you need to switch out the url to a valid url of an IT audio file hosted on the web. 
+// Attach this script to a GameObject. 
+  
+using UnityEngine;
+using UnityEngine.Networking;
+using System.Collections;
+
+public class AudioTypeExample : MonoBehaviour
+{
+    AudioSource audioSource;
+
+    void Start()
+    {
+        // Add an AudioSource to your GameObject. 
+        audioSource = gameObject.AddComponent<AudioSource>();
+        StartCoroutine(GetAudioClip());
+    }
+
+    IEnumerator GetAudioClip()
+    {
+        // Replace the string with where you host your audio file. 
+        string url = "https://www.your-website.com/itsound.it";
+
+        // Stream audio, store it as an audio clip and play it. Make sure it has the IT audio format. 
+        using (UnityWebRequest www = UnityWebRequestMultimedia.GetAudioClip(url, AudioType.IT))
+        {
+            yield return www.SendWebRequest();
+
+            if (www.result == UnityWebRequest.Result.ConnectionError)
+            {
+                Debug.Log(www.error);
+            }
+            else
+            {
+                AudioClip myClip = DownloadHandlerAudioClip.GetContent(www);
+                
+                audioSource.clip = myClip;  
+                audioSource.Play(); 
+            }
+        }
+    }
+}
+```

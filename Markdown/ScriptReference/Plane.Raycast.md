@@ -1,0 +1,79 @@
+---
+unity_version: "6000.3"
+documentation_set: "ScriptReference"
+source_html: "ScriptReference/Plane.Raycast.html"
+source_url: "https://docs.unity3d.com/6000.3/Documentation/ScriptReference/Plane.Raycast.html"
+source_sha256: 1754c5595702e23aadbec2ddd2270db67fa4d4d79e91422602bda90f854bbbda
+---
+
+# [Plane](Plane.md).Raycast
+
+## Declaration
+
+```csharp
+public bool Raycast(Ray ray,
+out float enter);
+```
+
+### Description
+
+Intersects a ray with the plane.
+
+This function sets `enter` to the distance along the ray, where it intersects the plane.
+If the ray is parallel to the plane, function returns `false` and sets `enter` to zero.
+If the ray is pointing in the opposite direction than the plane, function returns `false` and sets `enter` to the distance along the ray (negative value).
+
+```csharp
+//This script detects mouse clicks on a plane using Plane.Raycast.
+//In this example, the plane is set to the Camera's x and y position, but you can set the z position so the plane is in front of your Camera.
+//The normal of the plane is set to facing forward so it is facing the Camera, but you can change this to suit your own needs.
+
+//In your GameObject's Inspector, set your clickable distance and attach a cube GameObject in the appropriate fields
+
+using UnityEngine;
+
+public class PlaneRayExample : MonoBehaviour
+{
+    //Attach a cube GameObject in the Inspector before entering Play Mode
+    public GameObject m_Cube;
+
+    //This is the distance the clickable plane is from the camera. Set it in the Inspector before running.
+    public float m_DistanceZ;
+
+    Plane m_Plane;
+    Vector3 m_DistanceFromCamera;
+
+    void Start()
+    {
+        //This is how far away from the Camera the plane is placed
+        m_DistanceFromCamera = new Vector3(Camera.main.transform.position.x, Camera.main.transform.position.y, Camera.main.transform.position.z - m_DistanceZ);
+
+        //Create a new plane with normal (0,0,1) at the position away from the camera you define in the Inspector. This is the plane that you can click so make sure it is reachable.
+        m_Plane = new Plane(Vector3.forward, m_DistanceFromCamera);
+    }
+
+    void Update()
+    {
+        //Detect when there is a mouse click
+        if (Input.GetMouseButton(0))
+        {
+            //Create a ray from the Mouse click position
+            Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+
+            //Initialise the enter variable
+            float enter = 0.0f;
+
+            if (m_Plane.Raycast(ray, out enter))
+            {
+                //Get the point that is clicked
+                Vector3 hitPoint = ray.GetPoint(enter);
+
+                //Move your cube GameObject to the point where you clicked
+                m_Cube.transform.position = hitPoint;
+            }
+        }
+    }
+}
+```
+
+Additional resources: [Physics.Raycast](Physics.Raycast.md).

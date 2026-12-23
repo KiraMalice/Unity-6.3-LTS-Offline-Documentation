@@ -1,0 +1,24 @@
+---
+unity_version: "6000.3"
+documentation_set: "Manual"
+source_html: "Manual/android-launcher-manifest.html"
+source_url: "https://docs.unity3d.com/6000.3/Documentation/Manual/android-launcher-manifest.html"
+source_sha256: 07e9c12ce03b84c2efb311b1d6dfaa0a5076d34e44c381f2519c5face29a79db
+---
+
+# Unity Launcher Manifest
+
+A Unity Launcher Manifest configures how the application looks and behaves before the application launches. For example, it contains the application’s icon, name, and install location. The Unity Launcher Manifest is a Unity-specific concept for Android development and you can overwrite it to integrate Unity as a component into an existing project. For more information, see [Integrating Unity into Android applications](UnityasaLibrary-Android.md).
+
+## Settings
+
+You can configure all the settings in the Unity Launcher Manifest from [Unity’s Player Settings](class-PlayerSettingsAndroid.md). This means, unless you want to integrate Unity as a component into an existing project, you don’t need to overwrite the Unity Launcher Manifest or manually edit any settings directly in the file.
+
+A Unity Launcher Manifest file declares the following:
+
+- The package’s name.
+- The application’s icons.
+- The application’s name.
+- The application’s [starting activity](https://developer.android.com/guide/components/activities/intro-activities) and its intents.
+- The application’s install location.
+- The application’s supported screen sizes.

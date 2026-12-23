@@ -1,0 +1,52 @@
+---
+unity_version: "6000.3"
+documentation_set: "ScriptReference"
+source_html: "ScriptReference/Renderer-isVisible.html"
+source_url: "https://docs.unity3d.com/6000.3/Documentation/ScriptReference/Renderer-isVisible.html"
+source_sha256: 4882459f06cc9ffe3030b8abbe51d0f7b276bba08eeb9136adebe04590cb54a5
+---
+
+# [Renderer](Renderer.md).isVisible
+
+## Declaration
+
+```csharp
+public bool isVisible;
+```
+
+### Description
+
+Is this renderer visible in any camera? (Read Only)
+
+Note that the object is considered visible when it needs to be rendered in the Scene. For example, it
+might not actually be visible by any camera but still need to be rendered for shadows.
+When running in the editor, the Scene view cameras will also cause this value to be true.  
+  
+Additional resources: [OnBecameVisible](Renderer.OnBecameVisible.md), [OnBecameInvisible](Renderer.OnBecameInvisible.md).
+
+```csharp
+//Attach this script to a GameObject with a Renderer component attached
+//If the GameObject is visible to the camera, the message is output to the console
+
+using UnityEngine;
+
+public class IsVisible : MonoBehaviour
+{
+    Renderer m_Renderer;
+    // Use this for initialization
+    void Start()
+    {
+        m_Renderer = GetComponent<Renderer>();
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (m_Renderer.isVisible)
+        {
+            Debug.Log("Object is visible");
+        }
+        else Debug.Log("Object is no longer visible");
+    }
+}
+```

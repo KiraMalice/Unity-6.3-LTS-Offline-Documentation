@@ -1,0 +1,56 @@
+---
+unity_version: "6000.3"
+documentation_set: "ScriptReference"
+source_html: "ScriptReference/CharacterController-velocity.html"
+source_url: "https://docs.unity3d.com/6000.3/Documentation/ScriptReference/CharacterController-velocity.html"
+source_sha256: 9ddcc8178ea0579e871768c01d1c6766772fb49af162b531389fab6584989f7b
+---
+
+# [CharacterController](CharacterController.md).velocity
+
+[Switch to Manual](../Manual/class-CharacterController.md "Go to CharacterController Component in the Manual")
+
+## Declaration
+
+```csharp
+public Vector3 velocity;
+```
+
+### Description
+
+The current relative velocity of the Character (see notes).
+
+This allows you to track how fast the character is actually walking, for example
+when it is stuck at a wall this value will be the zero vector.  
+  
+Note: The velocity returned is simply the difference in distance for the current timestep
+before and after a call to [CharacterController.Move](CharacterController.Move.md) or [CharacterController.SimpleMove](CharacterController.SimpleMove.md).
+The velocity is relative because it won't track movements to the transform that happen
+outside of the CharacterController (e.g. character parented under another moving Transform,
+such as a moving vehicle).
+
+```csharp
+using UnityEngine;
+
+public class Example : MonoBehaviour
+{
+    CharacterController controller;
+    void Start()
+    {
+        controller = GetComponent<CharacterController>();
+    }
+
+    void Update()
+    {
+        Vector3 horizontalVelocity = controller.velocity;
+        horizontalVelocity = new Vector3(controller.velocity.x, 0, controller.velocity.z);
+
+        // The speed on the x-z plane ignoring any speed
+        float horizontalSpeed = horizontalVelocity.magnitude;
+        // The speed from gravity or jumping
+        float verticalSpeed  = controller.velocity.y;
+        // The overall speed
+        float overallSpeed = controller.velocity.magnitude;
+    }
+}
+```

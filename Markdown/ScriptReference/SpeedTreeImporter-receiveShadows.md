@@ -1,0 +1,23 @@
+---
+unity_version: "6000.3"
+documentation_set: "ScriptReference"
+source_html: "ScriptReference/SpeedTreeImporter-receiveShadows.html"
+source_url: "https://docs.unity3d.com/6000.3/Documentation/ScriptReference/SpeedTreeImporter-receiveShadows.html"
+source_sha256: 97f4691977a4533d9264a773d925712ee0d82ee96c0ded6c8e6c6317cf245479
+---
+
+# [SpeedTreeImporter](SpeedTreeImporter.md).receiveShadows
+
+[Switch to Manual](../Manual/class-SpeedTreeImporter.md "Go to SpeedTreeImporter Component in the Manual")
+
+## Declaration
+
+```csharp
+public bool[] receiveShadows;
+```
+
+### Description
+
+Gets and sets an array of booleans to enable shadow receiving for each LOD.
+
+This setting controls whether the SpeedTree materials receive shadows from other objects in your Scene. Because the shadow-receiving effect comes with an increased performance cost, you may want to only enable it on the SpeedTree assets that are nearest to the player. You can use this feature to improve performance by disabling the shadow-receiving effect on some of your less detailed LOD levels where the models are far enough away from the camera that the absence of this effect is not noticeable. The array length that you supply must match the number of LOD levels in your SpeedTree asset, and typically would have true values at the start, and false values at the end. For example, if your SpeedTree asset has three LOD levels, you might pass an array of `[ true, true, false ]` to enable the shadow-receiving effect on the first two LOD levels, but disable it on the third.

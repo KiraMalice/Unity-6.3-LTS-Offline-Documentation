@@ -1,0 +1,63 @@
+---
+unity_version: "6000.3"
+documentation_set: "ScriptReference"
+source_html: "ScriptReference/AssetDatabase.CopyAssets.html"
+source_url: "https://docs.unity3d.com/6000.3/Documentation/ScriptReference/AssetDatabase.CopyAssets.html"
+source_sha256: 05a1cdb91e0c473571195a1f298e53b914d4759a62864c254403bdff8b1f5bf3
+---
+
+# [AssetDatabase](AssetDatabase.md).CopyAssets
+
+## Declaration
+
+```csharp
+public static bool CopyAssets(string[] paths,
+string[] newPaths);
+```
+
+### Parameters
+
+| Parameter | Description |
+| --- | --- |
+| paths | Filesystem paths of the source assets. |
+| newPaths | Filesystem paths of the new assets to create. |
+
+### Returns
+
+**bool**
+Returns true if the copy operation is successful or false if part of the process fails.
+
+### Description
+
+Duplicates assets in `paths` and stores them in `newPaths`.
+
+All paths are relative to the project folder, for example: "Assets/MyTextures/hello.png". `paths` and `newPaths` must contain the same number of items.
+
+```csharp
+using UnityEngine;
+using UnityEditor;
+
+public class AssetDatabaseExamples : MonoBehaviour
+{
+    [MenuItem("AssetDatabase/Duplicate Materials")]
+    static void DuplicateMaterials()
+    {
+        string[] sourcePaths = new []
+        {
+            "Assets/Materials/CarMaterial.mat",
+            "Assets/Materials/TruckMaterial",
+            "Assets/Materials/BoatMaterial"
+        };
+        string[] targetPaths = new []
+        {
+            "Assets/Duplicates/Materials/CarMaterial_Dup.mat",
+            "Assets/Duplicates/Materials/TruckMaterial_Dup",
+            "Assets/Duplicates/Materials/BoatMaterial_Dup"
+        };
+        if(!AssetDatabase.CopyAssets(sourcePaths, targetPaths))
+            Debug.LogWarning($"Failed to copy assets");
+    }
+}
+```
+
+You cannot use this function during an import (either in process or from an asset worker), as it would result in new assets created in the middle of an import. Any errors and warnings from the copy operation are reported in the log and the console.

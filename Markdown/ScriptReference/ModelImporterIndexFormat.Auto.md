@@ -1,0 +1,28 @@
+---
+unity_version: "6000.3"
+documentation_set: "ScriptReference"
+source_html: "ScriptReference/ModelImporterIndexFormat.Auto.html"
+source_url: "https://docs.unity3d.com/6000.3/Documentation/ScriptReference/ModelImporterIndexFormat.Auto.html"
+source_sha256: afa23dd836ded9e20d76f180c61805c02aa23725dfbf300c83c2d775da31bd7c
+---
+
+# [ModelImporterIndexFormat](ModelImporterIndexFormat.md).Auto
+
+## Declaration
+
+```csharp
+
+```
+
+### Description
+
+Use 16 or 32 bit index buffer depending on mesh size.
+
+Meshes that have less than 65536 vertices will use 16 bit index buffer, and larger meshes will use 32 bit one.  
+  
+Note however that GPU support for 32 bit indices is not guaranteed on all platforms; for example Android devices
+with Mali-400 GPU do not support them. When using 32 bit indices on such a platform, a warning message will be
+logged and mesh will not render. If you need to use large meshes on such devices, set index format to [UInt16](ModelImporterIndexFormat.UInt16.md),
+then the mesh will be split up into 64k vertex chunks at import time.  
+  
+Additional resources: [ModelImporter.indexFormat](ModelImporter-indexFormat.md), [Mesh.indexFormat](Mesh-indexFormat.md).

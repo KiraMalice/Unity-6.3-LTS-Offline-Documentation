@@ -1,0 +1,23 @@
+---
+unity_version: "6000.3"
+documentation_set: "ScriptReference"
+source_html: "ScriptReference/Rigidbody2D-interpolation.html"
+source_url: "https://docs.unity3d.com/6000.3/Documentation/ScriptReference/Rigidbody2D-interpolation.html"
+source_sha256: bcde0a2447348d7bac3fdc6f649c0d50fb8fb96dcc68a1d163b0b8f7b76eaff8
+---
+
+# [Rigidbody2D](Rigidbody2D.md).interpolation
+
+## Declaration
+
+```csharp
+public RigidbodyInterpolation2D interpolation;
+```
+
+### Description
+
+Physics interpolation used between updates.
+
+Interpolation is used to estimate the position of the Rigidbody between physics updates. It can be useful to switch this on when the graphics update is much more frequent than the physics update because the object can appear to move along in jerky "hops" rather than having smooth motion. With *interpolate* mode, motion is smoothed based on the object's positions in previous frames. *Extrapolate* mode smooths motion based on an estimate of its position in the next frame. The choice of mode depends of the dynamics of the object during gameplay.  
+  
+Additional resources: [Rigidbody.interpolation](Rigidbody-interpolation.md).

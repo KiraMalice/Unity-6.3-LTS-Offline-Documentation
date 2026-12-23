@@ -1,0 +1,61 @@
+---
+unity_version: "6000.3"
+documentation_set: "ScriptReference"
+source_html: "ScriptReference/ProfilerWindow-cpuModuleIdentifier.html"
+source_url: "https://docs.unity3d.com/6000.3/Documentation/ScriptReference/ProfilerWindow-cpuModuleIdentifier.html"
+source_sha256: ba38ff7c3ed67a62b482198cf9df5d57af418b47a2b4a14f3c88a04403be4b01
+---
+
+# [ProfilerWindow](ProfilerWindow.md).cpuModuleIdentifier
+
+## Declaration
+
+```csharp
+public static string cpuModuleIdentifier;
+```
+
+### Description
+
+The identifier of the [CPU Usage Profiler module](../Manual/ProfilerCPU.md).
+
+Compare this constant to [ProfilerWindow.selectedModuleIdentifier](ProfilerWindow-selectedModuleIdentifier.md) to check if the currently selected [Profiler module](../Manual/ProfilerWindow#modules.html) is the [CPU Usage Profiler module](../Manual/ProfilerCPU.md).
+
+```csharp
+using UnityEditor;
+using UnityEditor.Profiling;
+using UnityEngine;
+
+public class Example : EditorWindow
+{
+    ProfilerWindow m_Profiler = null;
+    [MenuItem("Window/Analysis/Profiler Extension")]
+    public static void ShowExampleWindow()
+    {
+        var window = GetWindow<Example>();
+        window.m_Profiler = EditorWindow.GetWindow<ProfilerWindow>();
+    }
+
+    void OnGUI()
+    {
+        // First make sure there is an open Profiler Window
+        if (m_Profiler == null)
+            m_Profiler = EditorWindow.GetWindow<ProfilerWindow>();
+        // If the currently selected Module is not the CPU Usage module, setting the selection will not be visible to the user immediately
+        if (m_Profiler.selectedModuleIdentifier == ProfilerWindow.cpuModuleIdentifier)
+        {
+            // Get the CPU Usage Profiler module's selection controller interface to interact with the selection
+            var cpuSampleSelectionController = m_Profiler.GetFrameTimeViewSampleSelectionController(ProfilerWindow.cpuModuleIdentifier);
+            // If the current selection object is null, there is no selection to print out.
+            using (new EditorGUI.DisabledScope(cpuSampleSelectionController.selection == null))
+            {
+                if (GUILayout.Button("Print current Selection"))
+                {
+                    // Get the currently shown selection and log out some of its details
+                    var selection = cpuSampleSelectionController.selection;
+                    Debug.Log($"The currently selected sample is {selection.sampleDisplayName} at a depth of {selection.markerPathDepth}.");
+                }
+            }
+        }
+    }
+}
+```

@@ -1,0 +1,15 @@
+{
+  "unity_version": "6000.3",
+  "generated_utc": "2026-12-23T17:14:17.464981+00:00",
+  "source_html_pages": 39096,
+  "converted_markdown_pages": 39096,
+  "by_set": {
+    "Manual": 3494,
+    "ScriptReference": 35602
+  },
+  "failures": [],
+  "missing": [],
+  "invalid": [],
+  "success": true,
+  "note": "Markdown conversion preserves documentary text, not original page styling. This is not a character-for-character HTML reproduction."
+}

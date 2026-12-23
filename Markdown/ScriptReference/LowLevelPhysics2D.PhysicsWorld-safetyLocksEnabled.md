@@ -1,0 +1,33 @@
+---
+unity_version: "6000.3"
+documentation_set: "ScriptReference"
+source_html: "ScriptReference/LowLevelPhysics2D.PhysicsWorld-safetyLocksEnabled.html"
+source_url: "https://docs.unity3d.com/6000.3/Documentation/ScriptReference/LowLevelPhysics2D.PhysicsWorld-safetyLocksEnabled.html"
+source_sha256: 6e4f35ea8b809b276d06a3ab13d09ec0ad0e619a76c317333b2c390cad714f50
+---
+
+# [PhysicsWorld](LowLevelPhysics2D.PhysicsWorld.md).safetyLocksEnabled
+
+## Declaration
+
+```csharp
+public static bool safetyLocksEnabled;
+```
+
+### Description
+
+Get/Set whether safety threading locks are enabled or not.
+Locks are enabled by default however on platforms that do not support threading, locks are not used.
+Disabling locks can result in a small performance boost however, please note the following EXTREME CAUTIONS.
+Typically, per-world, multiple read operations can happen in parallel however only a single write operation can occur concurrently.
+Read and write operations can never happen at the same time.
+Locking is a self-balancing reader-preferred system that tries to reduce writers "starving".
+Once a writer is in a queue, it registers incoming readers as waiting readers and, once active readers are handled, it starts processing a single writer.
+After that writer has been handled, it flips waiting readers into active readers and processes them.
+Whilst this system is extremely fast, it does have a very small overhead.
+Disabling this system can give a small performance boost but is nearly always not worth it therefore this option should be used for testing only.
+EXTREME CAUTION should be taken if disabling locks on platforms that support threading!
+A majority of this API is thread-safe and is is due to the safety locks!
+Locks are used to ensure that read and write operations do not interfere with each other.
+Locks also ensure that no read or write operations happen during a simulation step.
+Overlapping read or write operations will almost certainly result in corruptions and a subsequent crash, so unless you are absolutely sure this is not the case, do not disable locks!
