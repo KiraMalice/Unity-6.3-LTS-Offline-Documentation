@@ -1,0 +1,598 @@
+<!DOCTYPE html><html lang="en" class="no-js">
+<head>
+<meta content="text/html; charset=UTF-8" http-equiv="Content-Type">
+<script type="text/javascript" src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" charset="UTF-8" data-domain-script="6e91be4c-3145-4ea2-aa64-89d716064836" data-dLayer-ignore="true" data-document-language="true"></script><script type="text/javascript">function OptanonWrapper() {}</script><script>window.dataLayer = window.dataLayer || []; dataLayer.push({ event: 'dataLayer-initialized', user: { user_unity_id: undefined, user_logged_in: 'no' }, environment: { environment_locale: 'en-us', environment_currency: undefined }});</script><script>var offline=(location.href.indexOf('docs.unity3d.com')==-1)?true:false;if(!offline){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);  })(window,document,'script','dataLayer','GTM-5V25JL6');}</script><link href="https://fonts.googleapis.com/css?family=Roboto&amp;display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unity - Manual: Migrate from InstanceID to EntityId</title>
+<meta property="og:image" content="https://unity3d.com/files/images/ogimg.jpg">
+<meta name="author" content="Unity Technologies">
+<meta property="relative-path-to-manual" content="">
+<meta property="version-switcher-versions-with-this-page" content="Versions with this page:">
+<meta property="version-switcher-versions-without-this-page" content="Versions without this page:">
+<meta property="version-switcher-supported" content="Supported">
+<meta property="version-switcher-legacy" content="Legacy">
+<link rel="shortcut icon" href="https://unity.com/themes/contrib/unity_base/images/favicons/favicon.ico">
+<link rel="icon" type="image/png" href="../StaticFilesManual/images/favicons/favicon.png">
+<link rel="apple-touch-icon-precomposed" sizes="152x152" href="../StaticFilesManual/images/favicons/apple-touch-icon-152x152.png">
+<link rel="apple-touch-icon-precomposed" sizes="144x144" href="../StaticFilesManual/images/favicons/apple-touch-icon-144x144.png">
+<link rel="apple-touch-icon-precomposed" sizes="120x120" href="../StaticFilesManual/images/favicons/apple-touch-icon-120x120.png">
+<link rel="apple-touch-icon-precomposed" sizes="114x114" href="../StaticFilesManual/images/favicons/apple-touch-icon-114x114.png">
+<link rel="apple-touch-icon-precomposed" sizes="72x72" href="../StaticFilesManual/images/favicons/apple-touch-icon-72x72.png">
+<link rel="apple-touch-icon-precomposed" href="../StaticFilesManual/images/favicons/apple-touch-icon.png">
+<link rel="canonical" href="https://docs.unity3d.com/6000.3/Documentation/Manual/instanceid-to-entityid-migration.html">
+<meta name="msapplication-TileColor" content="#222c37">
+<meta name="msapplication-TileImage" content="../StaticFilesManual/images/favicons/tileicon-144x144.png">
+<script type="text/javascript" src="/StaticFilesConfig/UnityVersionsInfo.js"></script><script type="text/javascript" src="../StaticFilesManual/js/jquery.js?ts=20261122"></script><script type="text/javascript" src="../StaticFilesManual/js/core.js?ts=20261122"></script><script type="text/javascript" src="../StaticFilesManual/js/image-comp.js?ts=20261122"></script><script type="text/javascript" src="docdata/toc.js?ts=20261122"></script><script type="text/javascript" src="docdata/global_toc.js?ts=20261122"></script><link rel="stylesheet" type="text/css" href="../StaticFilesManual/css/core.css?ts=20261122">
+<link rel="stylesheet" type="text/css" href="../StaticFilesManual/css/icons.css?ts=20261122">
+<link rel="stylesheet" href="../StaticFilesManual/css/prism.css">
+<script src="../StaticFilesManual/js/prism.js"></script><script src="/StaticFilesConfig/feedback/feedback.js"></script><script src="../StaticFilesManual/js/jquery.sidebar.min.js"></script><link rel="stylesheet" href="../StaticFilesManual/css/mobileoptimisation.css">
+<script src="../StaticFilesManual/js/mobileoptimisation.js"></script>
+</head>
+<body>
+<div id="DocsAnalyticsData" data-area="none" data-pagetype="manual"></div>
+<div class="header-wrapper">
+<div id="header" class="header"><div class="content">
+<div class="spacer"><div class="menu">
+<div id="nav-open" for="nav-input"><span></span></div>
+<div class="logo"><a aria-label="go to the homepage" href="https://docs.unity3d.com"></a></div>
+<div class="search-form"><form action="30_search.html" method="get" class="apisearch">
+<input type="text" name="q" aria-label="Search manual documentation" placeholder="Search manual..." autosave="Unity Reference" results="5" class="sbox field" id="q"><input type="submit" class="submit">
+</form></div>
+<ul>
+<li><a href="index.html" class="selected">Manual</a></li>
+<li><a href="../ScriptReference/index.html">Scripting API</a></li>
+</ul>
+</div></div>
+<div class="more">
+<div class="filler"></div>
+<ul><li><a href="https://unity.com/">unity.com</a></li></ul>
+</div>
+</div></div>
+<div class="toolbar"><div class="content">
+<div class="toggle version-number" id="VersionNumber" data-target=".otherversionscontent">
+                                Version: <b>Unity 6.3 LTS</b> (6000.3)
+                                <div class="otherversionscontent" id="OtherVersionsContent" style="display: none;">
+<ul id="OtherVersionsContentUl"></ul>
+<div id="otherVersionsLegend"><ul>
+<li>
+<div id="supportedColour" class="legendBox"></div>Supported</li>
+<li>
+<div id="notFoundColour" class="legendBox"></div>Legacy</li>
+</ul></div>
+</div>
+<div id="VersionSwitcherArrow" class="arrow versionSwitcherArrow"></div>
+</div>
+<div class="lang-switcher"><div class="current toggle" data-target=".lang-list">
+<div class="lbl">Language
+:                <span class="b">English</span>
+</div>
+<div class="arrow"></div>
+<div class="lang-list" style="display:none;"><ul>
+<li><a href="/Manual/instanceid-to-entityid-migration.html">English</a></li>
+<li><a href="/cn/current/Manual/instanceid-to-entityid-migration.html">中文</a></li>
+<li><a href="/ja/current/Manual/instanceid-to-entityid-migration.html">日本語</a></li>
+<li><a href="/kr/current/Manual/instanceid-to-entityid-migration.html">한국어</a></li>
+</ul></div>
+</div></div>
+</div></div>
+<div class="mobileLogo"><a aria-label="go to the homepage" href="https://docs.unity3d.com"></a></div>
+</div>
+<div id="master-wrapper" class="master-wrapper clear">
+<div id="sidebar" class="sidebar"><div class="sidebar-wrap"><div class="content"><div class="sidebar-menu"><div class="toc" id="customScrollbar">
+<h2>Unity Manual</h2>
+<div class="search-form sidebar-search-form"><form action="30_search.html" method="get" class="apisearch">
+<input type="text" name="q" aria-label="Search manual documentation" placeholder="Search manual..." autosave="Unity Reference" results="5" class="sbox field" id="q"><input type="submit" id="mobileSearchBtn" class="submit" value="Search">
+</form></div>
+<div class="toggle version-number sidebar-version-switcher" id="VersionNumber" data-target=".otherversionscontent"><form id="otherVersionsContentMobileForm"><div class="ui-field-contain">
+<label for="select-native-4">Version: Unity 6.3 LTS</label><select name="select-native-4" id="versionsSelectMobile"><option>Select a different version</option>
+<optgroup id="versionsWithThisPageMobile" label="Versions with this page"></optgroup>
+<optgroup id="versionsWithoutThisPageMobile" label="Versions without this page"></optgroup></select>
+</div></form></div>
+<div class="lang-switcher"><div class="current toggle" data-target=".lang-list">
+<div class="lbl">Language
+:                <span class="b">English</span>
+</div>
+<div class="arrow"></div>
+<div class="lang-list" style="display:none;"><ul>
+<li><a href="/Manual/instanceid-to-entityid-migration.html">English</a></li>
+<li><a href="/cn/current/Manual/instanceid-to-entityid-migration.html">中文</a></li>
+<li><a href="/ja/current/Manual/instanceid-to-entityid-migration.html">日本語</a></li>
+<li><a href="/kr/current/Manual/instanceid-to-entityid-migration.html">한국어</a></li>
+</ul></div>
+</div></div>
+</div></div></div></div></div>
+<div id="content-wrap" class="content-wrap"><div class="content-block"><div class="content">
+<div class="section">
+<div class="breadcrumbs clear"><ul>
+<li><a href="scripting.html">Gameplay programming</a></li>
+<li><a href="scripting-get-started.html">Get started with programming in Unity</a></li>
+<li>Migrate from InstanceID to EntityId</li>
+</ul></div>
+<div class="mb20"><div class="nextprev clear">
+<div class="icon tt left mr1" data-distance="-40|-30|top">
+<span class="prev"><a aria-label="go to the previous page" href="inspecting-scripts.html"></a></span><div class="tip">Scripts in the Inspector window</div>
+</div>
+<div class="icon tt right" data-distance="-40|-30|top">
+<span class="next"><a aria-label="go to the next page" href="programming-best-practices.html"></a></span><div class="tip">Unity programming best practices</div>
+</div>
+</div></div>
+<div id="_leavefeedback"></div>
+<h1>Migrate from InstanceID to EntityId</h1>
+<!--BeginSwitchLink--><!--EndSwitchLink-->
+<div class="clear"></div>
+
+<p>Unity identifies every object it loads or creates with an object identifier. The <a href="../ScriptReference/EntityId.html"><code>EntityId</code></a> struct is the type of that identifier, and it replaces the <code>int</code>-based <code>InstanceID</code> APIs. <code>EntityId</code> unifies the way GameObjects and entities identify Unity objects, and removes legacy assumptions about how object identifiers behave.</p>
+
+<p>The <code>int</code>-based object identity APIs are obsolete. They still compile and produce deprecation warnings that mention the <code>EntityId</code> API. <code>EntityId</code> also converts implicitly to and from <code>int</code>, so scripts that contain object identifiers in integers keep working without changes.</p>
+
+<p>Storing object identity in an <code>int</code> assumes that the value has a meaningful sign, a reliable order, and a stable serialized form. None of that is true. Change the types, not just the API names.</p>
+
+<p>This migration affects code that uses object identifiers directly. Common examples include Editor extensions, object lookup code, selection code, custom <a href="UIE-uxml-element-TreeView.html">TreeView</a> implementations, <a href="script-serialization-custom-serialization.html">custom serialization</a>, caches, <a href="performance-reusable-code.html">object pools</a>, and packages that store Unity object identifiers in <code>int</code> fields.</p>
+
+<p>This guide is relevant for Unity object identity APIs. It doesn’t apply to shader and GPU instancing identifiers such as <code>unity_InstanceID</code> or <code>SV_InstanceID</code>.</p>
+
+<h2>Find affected code</h2>
+
+<p>Because the obsolete APIs produce warnings rather than errors, and because <code>EntityId</code> converts implicitly to and from <code>int</code>, a clean compile doesn’t mean your project is migrated. Use both the deprecation warnings and search for API to update manually.</p>
+
+<ol>
+<li>Update Unity packages, embedded packages, and Asset Store packages.</li>
+<li>Fix the deprecation warnings that name an <code>EntityId</code> replacement.</li>
+<li>Search your project and embedded packages for the following identifiers and patterns:
+
+<ul>
+<li>
+<code>GetInstanceID</code>, <code>InstanceID</code>, <code>instanceID</code>, <code>instanceIDs</code>.</li>
+<li>
+<code>objectInstanceId</code> and other field or property names that contain <code>InstanceID</code>.</li>
+<li>
+<code>GetHashCode</code> calls on <code>UnityEngine.Object</code> or <code>EntityId</code>.</li>
+<li>
+<code>int.Parse</code> or <code>int.TryParse</code> near identifier strings.</li>
+<li>
+<code>ToString</code> on an <code>EntityId</code> or <code>Object</code> that is then stored, parsed, or compared.</li>
+<li>Sorting and sign checks on identifier values, such as <code>OrderBy(obj =&gt; obj.GetInstanceID())</code>, <code>FindObjectsSortMode.InstanceID</code>, or <code>id &lt; 0</code>.</li>
+</ul>
+</li>
+<li>Inspect third-party package code if the package vendor hasn’t released a version that uses the <code>EntityId</code> APIs. For more information, refer to <a href="#handle-third-party-packages">Handle third-party packages</a>.</li>
+</ol>
+
+<p>Unity’s <a href="APIUpdater.html">automatic script updater</a> doesn’t migrate the main <code>InstanceID</code> APIs such as <code>GetInstanceID</code> for you. Use the deprecation warnings, IDE warnings, and a manual code search to find affected code, then update the surrounding data types manually.</p>
+
+<h2>Replace InstanceID APIs</h2>
+
+<p>Use <code>EntityId</code> APIs when the value represents Unity object identity. The following table lists common replacements.</p>
+
+<table>
+<colgroup>
+<col style="text-align:left;">
+<col style="text-align:left;">
+<col style="text-align:left;">
+</colgroup>
+
+<thead>
+<tr>
+	<th style="text-align:left;">Old API or pattern</th>
+	<th style="text-align:left;">Replacement</th>
+	<th style="text-align:left;">Check when you migrate</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td style="text-align:left;"><code>Object.GetInstanceID()</code></td>
+	<td style="text-align:left;"><code>Object.GetEntityId()</code></td>
+	<td style="text-align:left;">Change the receiving type from <code>int</code> to <code>EntityId</code>.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>Resources.InstanceIDToObject(int)</code></td>
+	<td style="text-align:left;"><a href="../ScriptReference/Resources.EntityIdToObject.html"><code>Resources.EntityIdToObject(EntityId)</code></a></td>
+	<td style="text-align:left;">Pass an <code>EntityId</code>, not an integer that you reconstructed by hand.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>Resources.InstanceIDIsValid(int)</code></td>
+	<td style="text-align:left;"><code>Resources.EntityIdIsValid(EntityId)</code></td>
+	<td style="text-align:left;">Keep validity checks typed as <code>EntityId</code>.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>Resources.InstanceIDToObjectList(NativeArray&lt;int&gt;, List&lt;Object&gt;)</code></td>
+	<td style="text-align:left;"><a href="../ScriptReference/Resources.EntityIdsToObjectList.html"><code>Resources.EntityIdsToObjectList(NativeArray&lt;EntityId&gt;, List&lt;Object&gt;)</code></a></td>
+	<td style="text-align:left;">Change the full array or list pipeline to <code>EntityId</code>.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>Resources.InstanceIDsToValidArray(...)</code></td>
+	<td style="text-align:left;"><a href="../ScriptReference/Resources.EntityIdsToValidArray.html"><code>Resources.EntityIdsToValidArray(...)</code></a></td>
+	<td style="text-align:left;">Change both <code>NativeArray</code> and <code>Span</code> call sites to <code>EntityId</code>.</td>
+</tr>
+<tr>
+	<td style="text-align:left;">
+<code>Selection.instanceIDs</code>, <code>Selection.activeInstanceID</code>, <code>Selection.Contains(int)</code>
+</td>
+	<td style="text-align:left;">
+<a href="../ScriptReference/Selection-entityIds.html"><code>Selection.entityIds</code></a>, <a href="../ScriptReference/Selection-activeEntityId.html"><code>Selection.activeEntityId</code></a>, <a href="../ScriptReference/Selection.Contains.html"><code>Selection.Contains(EntityId)</code></a>
+</td>
+	<td style="text-align:left;">Change selection storage from <code>int[]</code> to <code>EntityId[]</code>.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>EditorUtility.InstanceIDToObject(int)</code></td>
+	<td style="text-align:left;"><a href="../ScriptReference/EditorUtility.EntityIdToObject.html"><code>EditorUtility.EntityIdToObject(EntityId)</code></a></td>
+	<td style="text-align:left;">This is an Editor API. Use runtime APIs for runtime code.</td>
+</tr>
+<tr>
+	<td style="text-align:left;">
+<code>EditorUtility.IsDirty(int)</code>, <code>EditorUtility.GetDirtyCount(int)</code>
+</td>
+	<td style="text-align:left;">
+<a href="../ScriptReference/EditorUtility.IsDirty.html"><code>EditorUtility.IsDirty(EntityId)</code></a>, <a href="../ScriptReference/EditorUtility.GetDirtyCount.html"><code>EditorUtility.GetDirtyCount(EntityId)</code></a>
+</td>
+	<td style="text-align:left;">Change the identifier that feeds the call, not just the call.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>LazyLoadReference&lt;T&gt;.instanceID</code></td>
+	<td style="text-align:left;"><a href="../ScriptReference/LazyLoadReference_1-entityId.html"><code>LazyLoadReference&lt;T&gt;.entityId</code></a></td>
+	<td style="text-align:left;">Check serialized data that stored the old integer value.</td>
+</tr>
+<tr>
+	<td style="text-align:left;">
+<code>[OnOpenAsset]</code> callback with an <code>int</code> parameter</td>
+	<td style="text-align:left;">
+<a href="../ScriptReference/Callbacks.OnOpenAssetAttribute.html"><code>[OnOpenAsset]</code></a> callback with an <code>EntityId</code> parameter</td>
+	<td style="text-align:left;">Search your codebase. The attribute accepts both signatures, so the <code>int</code> version compiles without a warning.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>Physics.BakeMesh(int, bool)</code></td>
+	<td style="text-align:left;"><a href="../ScriptReference/Physics.BakeMesh.html"><code>Physics.BakeMesh(EntityId, bool)</code></a></td>
+	<td style="text-align:left;">Change any mesh ID arrays or pools that feed the call.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>RaycastHit.colliderInstanceID</code></td>
+	<td style="text-align:left;"><a href="../ScriptReference/RaycastHit-colliderEntityId.html"><code>RaycastHit.colliderEntityId</code></a></td>
+	<td style="text-align:left;">Change the field or collection that stores the result.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>TransformAccessArray.Add(int)</code></td>
+	<td style="text-align:left;"><a href="../ScriptReference/Jobs.TransformAccessArray.Add.html"><code>TransformAccessArray.Add(EntityId)</code></a></td>
+	<td style="text-align:left;">Change the identifier source, including job data.</td>
+</tr>
+<tr>
+	<td style="text-align:left;">
+<code>TreeView</code>, <code>TreeViewItem</code>, <code>TreeViewState</code> with implicit <code>int</code> IDs</td>
+	<td style="text-align:left;">
+<a href="../ScriptReference/IMGUI.Controls.TreeView_1.html"><code>TreeView&lt;TIdentifier&gt;</code></a>, <a href="../ScriptReference/IMGUI.Controls.TreeViewItem_1.html"><code>TreeViewItem&lt;TIdentifier&gt;</code></a>, <a href="../ScriptReference/IMGUI.Controls.TreeViewState_1.html"><code>TreeViewState&lt;TIdentifier&gt;</code></a>
+</td>
+	<td style="text-align:left;">Use <code>EntityId</code> only when the tree item ID is a Unity object identity.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>HierarchyProperty</code></td>
+	<td style="text-align:left;"><code>HierarchyIterator</code></td>
+	<td style="text-align:left;">For more information, refer to <a href="#migrate-hierarchy-iteration">Migrate hierarchy iteration</a>.</td>
+</tr>
+</tbody>
+</table>
+
+<p>The table isn’t exhaustive. Many other Unity APIs follow the same pattern. For example, <code>GlobalObjectId</code>, <code>EditorUtility</code>, <code>InternalEditorUtility</code>, <code>GameObject</code>, <code>SceneManager</code>, <code>DragAndDrop</code>, <code>Lightmapping</code>, <code>Terrain</code>, <code>ContactPoint</code>, the profiler frame data APIs, and various render pipeline APIs add <code>EntityId</code>-typed members alongside the obsolete <code>int</code>-typed ones. Any API that accepts, returns, stores, or compares an object <code>InstanceID</code> needs the same review.</p>
+
+<p>When you migrate, distinguish identifier <code>int</code> variables from ordinary <code>int</code> variables. An <code>int</code> that contains a <code>UnityEngine.Object</code> reference must become an <code>EntityId</code>. An <code>int</code> that stores a temporary local value unrelated to Unity object identity can stay as <code>int</code>.</p>
+
+<h2>Change identity data structures to EntityId</h2>
+
+<p>Don’t replace a Unity object identifier with an <code>int</code> hash. If the value identifies a Unity object, store the full <code>EntityId</code>.</p>
+
+<p>Before:</p>
+
+<pre><code class="lang-cs">Dictionary&lt;int, ObjectState&gt; states = new();
+
+int id = target.GetInstanceID();
+states[id] = state;
+</code></pre>
+
+<p>After:</p>
+
+<pre><code class="lang-cs">Dictionary&lt;EntityId, ObjectState&gt; states = new();
+
+EntityId id = target.GetEntityId();
+states[id] = state;
+</code></pre>
+
+<p>Use <code>HashSet&lt;EntityId&gt;</code> and <code>Dictionary&lt;EntityId, TValue&gt;</code> for identity maps and sets. These collections can use <code>EntityId.GetHashCode</code> internally while still comparing the full <code>EntityId</code> value for equality.</p>
+
+<p>Don’t use <code>EntityId.GetHashCode</code> or <code>Object.GetHashCode</code> as a stored identifier. The hash code is a 32-bit value calculated from the 64-bit <code>EntityId</code> value, so different objects can share the same hash code. It’s not unique, not a stable serialized format, and not a replacement for the old <code>int</code> <code>InstanceID</code>.</p>
+
+<h2>Don’t rely on the int conversion</h2>
+
+<p>
+<code>EntityId</code> converts implicitly to and from <code>int</code>, so the following code still compiles, and Unity does not display a deprecation warning:</p>
+
+<pre><code class="lang-cs">int id = target.GetEntityId();
+</code></pre>
+
+<p>Treat this only as an intermediate state for code you haven’t migrated yet. Change the field, parameter, property, or collection key type:</p>
+
+<pre><code class="lang-cs">EntityId id = target.GetEntityId();
+</code></pre>
+
+<p>Don’t derive an identifier from a hash:</p>
+
+<pre><code class="lang-cs">int id = target.GetEntityId().GetHashCode();
+</code></pre>
+
+<p>Some unrelated Unity APIs still use <code>int</code> IDs. For example, an IMGUI control ID isn’t a Unity object identifier. Don’t pass an <code>EntityId</code> hash to those APIs unless the API needs only a temporary, non-persistent control ID and your code doesn’t depend on unique object identity.</p>
+
+<p>To check whether an <code>EntityId</code> is set to a value other than <code>EntityId.None</code>, use the <code>EntityId.IsValid</code> instance method. To check whether the identified object is currently loaded, use <code>Resources.EntityIdIsValid</code>.</p>
+
+<h2>Don’t infer meaning from the numeric value</h2>
+
+<p>The old <code>InstanceID</code> value was an implementation detail, but some projects used its numeric value to infer object state. Those inferences were never guaranteed behavior, and they don’t apply to <code>EntityId</code>.</p>
+
+<p>Don’t use <code>EntityId</code> values to infer:</p>
+
+<ul>
+<li>Creation order.</li>
+<li>Scene hierarchy order.</li>
+<li>Load order.</li>
+<li>Runtime-created versus asset-loaded state.</li>
+<li>Prefab instance state.</li>
+<li>Persistence.</li>
+</ul>
+
+<p>In particular, don’t check whether an ID is negative. Old code sometimes used <code>instanceID &lt; 0</code> to guess whether an object was created at runtime. That guess was never guaranteed behavior, and it doesn’t apply to <code>EntityId</code>, which stores an unsigned 64-bit value.</p>
+
+<p>After Unity destroys an object, it can reuse that object’s identifier value for a different object. Because of this reuse, two objects created one after another can have <code>EntityId</code> values in any order.</p>
+
+<p>For Editor code that needs to know whether an object is persistent, use the Editor-only API <a href="../ScriptReference/EditorUtility.IsPersistent.html"><code>EditorUtility.IsPersistent</code></a>. To perform similar checks in runtime code, use a project-specific data model instead of interpreting the identifier value.</p>
+
+<h2>Sort by the property you need</h2>
+
+<p>Don’t sort by <code>InstanceID</code> or <code>EntityId</code> to recover creation order. <code>EntityId</code> ordering is arbitrary. Comparison operators and <code>CompareTo</code> are useful only when a data structure needs a consistent ordering, such as a sorted collection or binary search.</p>
+
+<p>Before:</p>
+
+<pre><code class="lang-cs">var objectsInCreationOrder = objects.OrderBy(obj =&gt; obj.GetInstanceID());
+</code></pre>
+
+<p>After:</p>
+
+<pre><code class="lang-cs">var objectsByName = objects.OrderBy(obj =&gt; obj.name);
+</code></pre>
+
+<p>If your code needs creation order, record creation order explicitly:</p>
+
+<pre><code class="lang-cs">readonly List&lt;GameObject&gt; m_CreationOrder = new();
+
+public void Register(GameObject instance)
+{
+    m_CreationOrder.Add(instance);
+}
+</code></pre>
+
+<p>If your code needs hierarchy order, sort by hierarchy data such as sibling index, transform path, or another domain-specific key.</p>
+
+<h3>FindObjects APIs</h3>
+
+<p>
+<a href="../ScriptReference/Object.FindObjectsByType.html"><code>Object.FindObjectsByType</code></a> can sort its results by object identifier when you pass <code>FindObjectsSortMode.InstanceID</code>, and <a href="../ScriptReference/Object.FindFirstObjectByType.html"><code>Object.FindFirstObjectByType</code></a> returns the first result in that ordering. Neither ordering reflects creation order, hierarchy order, or load order.</p>
+
+<p>Identifier sorting is also slow. The Unity engine team measured that the <code>InstanceID</code> sort accounted for most of the time spent in <code>FindObjectsOfType</code>.</p>
+
+<p>Pass <code>FindObjectsSortMode.None</code> when order doesn’t matter:</p>
+
+<pre><code class="lang-cs">var renderers = Object.FindObjectsByType&lt;MeshRenderer&gt;(FindObjectsSortMode.None);
+</code></pre>
+
+<p>If order matters, sort the result by the property your code actually needs:</p>
+
+<pre><code class="lang-cs">var renderers = Object.FindObjectsByType&lt;MeshRenderer&gt;(FindObjectsSortMode.None)
+    .OrderBy(renderer =&gt; renderer.transform.GetSiblingIndex())
+    .ToArray();
+</code></pre>
+
+<p>
+<a href="../ScriptReference/Object.FindAnyObjectByType.html"><code>Object.FindAnyObjectByType</code></a> is the single-result API that doesn’t depend on identifier ordering. Use it when any matching object is acceptable. If your code needs a specific result, implement an explicit ordered lookup on a batch result.</p>
+
+<h2>Update serialization and saved data</h2>
+
+<p>Audit any code that stores <code>InstanceID</code> values in serialized fields, save files, Editor preferences, caches, or custom asset formats. Examples include:</p>
+
+<ul>
+<li>
+<code>[SerializeField] int m_InstanceId</code>.</li>
+<li>
+<code>Dictionary&lt;int, TValue&gt;</code> serialized through a custom format.</li>
+<li>String data created from <code>instanceID.ToString</code>.</li>
+<li>Cache files that store object IDs as numbers.</li>
+<li>Public plugin APIs that expose object IDs as <code>int</code>.</li>
+</ul>
+
+<p>Changing an <code>int</code> field to <code>EntityId</code> changes the structure of serialized data. Unity can’t know that an arbitrary serialized <code>int</code> field contained an old <code>InstanceID</code>. Plan a data migration if the data must survive the upgrade.</p>
+
+<p>Object identifiers aren’t stable across sessions. Unity assigns them when it loads or creates an object, and the same object gets a different identifier the next time you open the project or start the Player. Don’t persist an object identifier and expect it to resolve later, in either its <code>int</code> or its <code>EntityId</code> form.</p>
+
+<p>Don’t serialize <code>EntityId</code> with <code>ToString</code> and parse the result later. The string format is an implementation detail that can change between Unity versions. <code>ToString</code> is for display and debugging only.</p>
+
+<p>For save games, network protocols, analytics, or similar data, use your own stable identifier. In the Editor, use <a href="../ScriptReference/GlobalObjectId.html"><code>GlobalObjectId</code></a> when you need a persistent reference to an asset or scene object.</p>
+
+<h2>Update Editor callbacks</h2>
+
+<p>For asset-open callbacks, change the <code>[OnOpenAsset]</code> callback parameter from <code>int</code> to <code>EntityId</code>:</p>
+
+<pre><code class="lang-cs">
+using UnityEditor;
+using UnityEditor.Callbacks;
+using UnityEngine;
+
+public static class OpenAssetHandler
+{
+    [OnOpenAsset]
+    public static bool OnOpenAsset(EntityId entityId, int line)
+    {
+        Object asset = EditorUtility.EntityIdToObject(entityId);
+        // Custom open behavior.
+        return false;
+    }
+}
+</code></pre>
+
+<p>
+<code>[OnOpenAsset]</code> recognizes both the <code>int</code> and the <code>EntityId</code> parameter signatures, so the <code>int</code> version compiles without a deprecation warning. Search your codebase explicitly, because neither the compiler nor the IDE-side updater flags the <code>[OnOpenAsset]</code> signature for you.</p>
+
+<p>Some user-defined callback methods can’t be marked obsolete at the declaration site. Search for old callback signatures and fix analyzer warnings from your IDE or Unity tooling.</p>
+
+<h2 id="update-treeview-code">Update TreeView code</h2>
+
+<p>If your Editor extension uses IMGUI <a href="../ScriptReference/IMGUI.Controls.TreeView_1.html"><code>TreeView</code></a> APIs, migrate the identifier type deliberately. The non-generic <code>TreeView</code>, <code>TreeViewItem</code>, and <code>TreeViewState</code> types are obsolete. The generic versions let you choose the identifier type:</p>
+
+<pre><code class="lang-cs">
+using UnityEditor.IMGUI.Controls;
+using UnityEngine;
+
+class ObjectTreeView : TreeView&lt;EntityId&gt;
+{
+    public ObjectTreeView(TreeViewState&lt;EntityId&gt; state)
+        : base(state)
+    {
+    }
+
+    protected override TreeViewItem&lt;EntityId&gt; BuildRoot()
+    {
+        return new TreeViewItem&lt;EntityId&gt;
+        {
+            id = EntityId.None,
+            depth = -1,
+            displayName = &quot;Root&quot;
+        };
+    }
+}
+</code></pre>
+
+<p>Use <code>EntityId</code> as the <code>TIdentifier</code> only when the tree item represents a Unity object. If the tree item represents another concept, use a stable identifier that belongs to that concept. Existing code that never stored object identity in the tree item ID can move to <code>TreeView&lt;int&gt;</code>, <code>TreeViewItem&lt;int&gt;</code>, and <code>TreeViewState&lt;int&gt;</code> unchanged.</p>
+
+<p>Pinning the generic types to <code>&lt;int&gt;</code> with a <code>using</code> alias reduces the number of edits in large files. Check for type-name collisions. An alias also makes it harder to see which identifier type each tree uses.</p>
+
+<h2 id="migrate-hierarchy-iteration">Migrate hierarchy iteration</h2>
+
+<p>If your Editor code iterates the hierarchy with <code>HierarchyProperty</code>, migrate to <code>HierarchyIterator</code>. <code>HierarchyProperty</code> is obsolete. The class, every method that takes or returns identifiers, and the expanded-set arrays change from <code>int</code> to <code>EntityId</code>:</p>
+
+<pre><code class="lang-cs">// Before
+var prop = new HierarchyProperty(HierarchyType.GameObjects);
+int[] expanded = Array.Empty&lt;int&gt;();
+while (prop.Next(expanded))
+{
+    int id = prop.instanceID;
+    Debug.Log($&quot;Object: {prop.name}, id={id}&quot;);
+}
+
+// After
+var iter = new HierarchyIterator(HierarchyType.GameObjects);
+EntityId[] expanded = Array.Empty&lt;EntityId&gt;();
+while (iter.Next(expanded))
+{
+    EntityId id = iter.entityId;
+    Debug.Log($&quot;Object: {iter.name}, id={id}&quot;);
+}
+</code></pre>
+
+<p>If your code stores expanded-state arrays as <code>int[]</code>, change the storage type to <code>EntityId[]</code>.</p>
+
+<p>For custom scene search engines, replace <code>ISceneSearchEngine</code> with <code>ISceneSearchEngineV2</code>, update the <code>Filter</code> method signature from <code>HierarchyProperty</code> to <code>HierarchyIterator</code>, and call the matching <code>SceneSearch.RegisterEngine</code> and <code>SceneSearch.UnregisterEngine</code> overloads. If your code reads <code>SceneSearchContext.rootProperty</code>, switch to <code>SceneSearchContext.rootIterator</code>.</p>
+
+<h2>Handle third-party packages</h2>
+
+<p>A package that still uses obsolete <code>InstanceID</code> APIs can prevent the whole project from compiling. To resolve this, use one of the following approaches:</p>
+
+<ul>
+<li>Update the package through Package Manager or the Asset Store.</li>
+<li>Check whether the package is embedded in the <code>Packages</code> folder or cached in <code>Library/PackageCache</code>.</li>
+<li>Remove the package if the project doesn’t use it.</li>
+<li>Contact the vendor for a version compatible with <code>EntityId</code>.</li>
+<li>Patch an embedded copy if you must keep using the package before the vendor ships an update.</li>
+</ul>
+
+<p>If you maintain code that must support multiple Unity versions, use version guards around the old and new API paths. Choose the version symbol for the first Unity version that contains the replacement API you call. Don’t assume one symbol covers every <code>EntityId</code> replacement.</p>
+
+<h2>Update automated tests</h2>
+
+<p>If your project or package includes automated tests, update tests that depend on <code>InstanceID</code> ordering or sign.</p>
+
+<p>Tests that fail after the migration often rely on old accidental ordering. Don’t restore the old behavior by sorting on <code>EntityId</code>. Change the test to express the actual requirement.</p>
+
+<p>Use order-independent assertions when order isn’t part of the contract:</p>
+
+<pre><code class="lang-cs">CollectionAssert.AreEquivalent(expectedObjects, actualObjects);
+</code></pre>
+
+<p>Use explicit ordering when order is part of the contract:</p>
+
+<pre><code class="lang-cs">var actualObjects = Object.FindObjectsByType&lt;MyComponent&gt;(FindObjectsSortMode.None)
+    .OrderBy(component =&gt; component.name)
+    .ToArray();
+</code></pre>
+
+<p>Test Editor extensions and package code after the project compiles. Callback migrations, serialized data migrations, and package patches can fail outside the initial warning list.</p>
+
+<h2>EntityId binary layout</h2>
+
+<p>Make sure that your code doesn’t depend on the binary representation of <code>EntityId</code>.</p>
+
+<p>The struct doesn’t expose its internal fields, and its layout is an implementation detail that can change between Unity versions. Avoid the following:</p>
+
+<ul>
+<li>Storing state in <code>EntityId</code> bits.</li>
+<li>Performing arithmetic, bitwise operations, or sign checks on <code>EntityId</code> values.</li>
+<li>Comparing raw bytes of structs that contain <code>EntityId</code> fields.</li>
+<li>Depending on padding around <code>EntityId</code> fields.</li>
+<li>Hard-coding an assumption about <code>sizeof(EntityId)</code>.</li>
+</ul>
+
+<p>Compare struct fields explicitly rather than using raw byte comparisons, and compare <code>EntityId</code> values through the <code>EntityId</code> API. Use <code>EntityId.IsValid</code> to check whether a value is set to a value other than <code>EntityId.None</code>.</p>
+
+<p>Store <code>EntityId</code> values in <code>EntityId</code>-typed fields, not in <code>IntPtr</code>, <code>void*</code>, <code>nint</code>, or <code>int</code> fields. Aliasing an object identifier with a pointer-sized or integer field makes an assumption about the size of the identifier that isn’t part of the API design. The pointer size itself differs between 64-bit platforms such as the Unity Editor and 32-bit runtime platforms.</p>
+
+<h2>Migration checklist</h2>
+
+<p>Use the following checklist to review your project:</p>
+
+<ul>
+<li>Replace <code>InstanceID</code> API calls with the equivalent <code>EntityId</code> API calls.</li>
+<li>Change identity-related <code>int</code> fields, parameters, properties, arrays, and collection keys to <code>EntityId</code>, rather than relying on the implicit <code>int</code> conversion.</li>
+<li>Replace <code>[OnOpenAsset]</code> callbacks that take an <code>int</code> parameter with the <code>EntityId</code> signature.</li>
+<li>Update <code>TreeView</code> code to use the correct generic identifier type.</li>
+<li>Migrate <code>HierarchyProperty</code> code to <code>HierarchyIterator</code>, including expanded-set arrays.</li>
+<li>Remove sign checks such as <code>id &lt; 0</code>.</li>
+<li>Don’t perform arithmetic or bitwise operations on <code>EntityId</code> values.</li>
+<li>Stop sorting by <code>InstanceID</code> or <code>EntityId</code> to recover creation order, and pass <code>FindObjectsSortMode.None</code> when order doesn’t matter.</li>
+<li>Stop using <code>GetHashCode</code> as an object identifier.</li>
+<li>Stop using <code>ToString</code> plus integer parsing for serialization.</li>
+<li>Audit serialized data and save formats that used <code>InstanceID</code>.</li>
+<li>Audit code that stores identifiers in pointer-sized fields (<code>IntPtr</code>, <code>void*</code>, <code>nint</code>, <code>int</code>).</li>
+<li>Update or patch third-party packages that still use <code>InstanceID</code> APIs.</li>
+<li>Update automated tests that relied on old ordering or sign behavior.</li>
+</ul>
+
+<h2>Additional resources</h2>
+
+<ul>
+<li><a href="../ScriptReference/EntityId.html"><code>EntityId</code></a></li>
+<li><a href="UpgradeGuideUnity63.html">Unity 6.3 upgrade guide</a></li>
+</ul>
+<div id="_content"></div>
+<div class="nextprev clear">
+<div class="icon tt left mr1" data-distance="-40|-30|top">
+<span class="prev"><a aria-label="go to the previous page" href="inspecting-scripts.html"></a></span><div class="tip">Scripts in the Inspector window</div>
+</div>
+<div class="icon tt right" data-distance="-40|-30|top">
+<span class="next"><a aria-label="go to the next page" href="programming-best-practices.html"></a></span><div class="tip">Unity programming best practices</div>
+</div>
+</div>
+</div>
+<div class="footer-wrapper"><div class="footer clear">
+<div class="copy">Copyright ©2005-2026 Unity Technologies. All rights reserved. Built from job ID 80548454. Built on: 2026-11-22.</div>
+<div class="menu">
+<a href="https://learn.unity.com/">Tutorials</a><a href="https://answers.unity3d.com">Community Answers</a><a href="https://support.unity3d.com/hc/en-us">Knowledge Base</a><a href="https://forum.unity3d.com">Forums</a><a href="https://unity3d.com/asset-store">Asset Store</a><a href="https://docs.unity3d.com/Manual/TermsOfUse.html">Terms of use</a><a href="https://unity.com/legal">Legal</a><a href="https://unity.com/legal/privacy-policy">Privacy Policy</a><a href="https://unity.com/legal/cookie-policy">Cookies</a><a href="https://unity.com/legal/docs-terms">Documentation Terms of Use</a><a href="https://unity.com/legal/do-not-sell-my-personal-information">Do Not Sell or Share My Personal Information</a><div id="ot-sdk-btn-container"><a id="ot-sdk-btn" class="ot-sdk-show-settings" href="javascript:void(0);">Your Privacy Choices (Cookie Settings)</a></div>
+</div>
+</div></div>
+</div></div></div>
+</div>
+</body>
+</html>

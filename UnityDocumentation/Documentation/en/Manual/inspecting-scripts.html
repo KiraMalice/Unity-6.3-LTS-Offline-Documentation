@@ -1,0 +1,335 @@
+<!DOCTYPE html><html lang="en" class="no-js">
+<head>
+<meta content="text/html; charset=UTF-8" http-equiv="Content-Type">
+<script type="text/javascript" src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" charset="UTF-8" data-domain-script="6e91be4c-3145-4ea2-aa64-89d716064836" data-dLayer-ignore="true" data-document-language="true"></script><script type="text/javascript">function OptanonWrapper() {}</script><script>window.dataLayer = window.dataLayer || []; dataLayer.push({ event: 'dataLayer-initialized', user: { user_unity_id: undefined, user_logged_in: 'no' }, environment: { environment_locale: 'en-us', environment_currency: undefined }});</script><script>var offline=(location.href.indexOf('docs.unity3d.com')==-1)?true:false;if(!offline){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);  })(window,document,'script','dataLayer','GTM-5V25JL6');}</script><link href="https://fonts.googleapis.com/css?family=Roboto&amp;display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unity - Manual: Scripts in the Inspector window</title>
+<meta property="og:image" content="https://unity3d.com/files/images/ogimg.jpg">
+<meta name="author" content="Unity Technologies">
+<meta property="relative-path-to-manual" content="">
+<meta property="version-switcher-versions-with-this-page" content="Versions with this page:">
+<meta property="version-switcher-versions-without-this-page" content="Versions without this page:">
+<meta property="version-switcher-supported" content="Supported">
+<meta property="version-switcher-legacy" content="Legacy">
+<link rel="shortcut icon" href="https://unity.com/themes/contrib/unity_base/images/favicons/favicon.ico">
+<link rel="icon" type="image/png" href="../StaticFilesManual/images/favicons/favicon.png">
+<link rel="apple-touch-icon-precomposed" sizes="152x152" href="../StaticFilesManual/images/favicons/apple-touch-icon-152x152.png">
+<link rel="apple-touch-icon-precomposed" sizes="144x144" href="../StaticFilesManual/images/favicons/apple-touch-icon-144x144.png">
+<link rel="apple-touch-icon-precomposed" sizes="120x120" href="../StaticFilesManual/images/favicons/apple-touch-icon-120x120.png">
+<link rel="apple-touch-icon-precomposed" sizes="114x114" href="../StaticFilesManual/images/favicons/apple-touch-icon-114x114.png">
+<link rel="apple-touch-icon-precomposed" sizes="72x72" href="../StaticFilesManual/images/favicons/apple-touch-icon-72x72.png">
+<link rel="apple-touch-icon-precomposed" href="../StaticFilesManual/images/favicons/apple-touch-icon.png">
+<link rel="canonical" href="https://docs.unity3d.com/6000.3/Documentation/Manual/inspecting-scripts.html">
+<meta name="msapplication-TileColor" content="#222c37">
+<meta name="msapplication-TileImage" content="../StaticFilesManual/images/favicons/tileicon-144x144.png">
+<script type="text/javascript" src="/StaticFilesConfig/UnityVersionsInfo.js"></script><script type="text/javascript" src="../StaticFilesManual/js/jquery.js?ts=20261122"></script><script type="text/javascript" src="../StaticFilesManual/js/core.js?ts=20261122"></script><script type="text/javascript" src="../StaticFilesManual/js/image-comp.js?ts=20261122"></script><script type="text/javascript" src="docdata/toc.js?ts=20261122"></script><script type="text/javascript" src="docdata/global_toc.js?ts=20261122"></script><link rel="stylesheet" type="text/css" href="../StaticFilesManual/css/core.css?ts=20261122">
+<link rel="stylesheet" type="text/css" href="../StaticFilesManual/css/icons.css?ts=20261122">
+<link rel="stylesheet" href="../StaticFilesManual/css/prism.css">
+<script src="../StaticFilesManual/js/prism.js"></script><script src="/StaticFilesConfig/feedback/feedback.js"></script><script src="../StaticFilesManual/js/jquery.sidebar.min.js"></script><link rel="stylesheet" href="../StaticFilesManual/css/mobileoptimisation.css">
+<script src="../StaticFilesManual/js/mobileoptimisation.js"></script>
+</head>
+<body>
+<div id="DocsAnalyticsData" data-area="none" data-pagetype="manual"></div>
+<div class="header-wrapper">
+<div id="header" class="header"><div class="content">
+<div class="spacer"><div class="menu">
+<div id="nav-open" for="nav-input"><span></span></div>
+<div class="logo"><a aria-label="go to the homepage" href="https://docs.unity3d.com"></a></div>
+<div class="search-form"><form action="30_search.html" method="get" class="apisearch">
+<input type="text" name="q" aria-label="Search manual documentation" placeholder="Search manual..." autosave="Unity Reference" results="5" class="sbox field" id="q"><input type="submit" class="submit">
+</form></div>
+<ul>
+<li><a href="index.html" class="selected">Manual</a></li>
+<li><a href="../ScriptReference/index.html">Scripting API</a></li>
+</ul>
+</div></div>
+<div class="more">
+<div class="filler"></div>
+<ul><li><a href="https://unity.com/">unity.com</a></li></ul>
+</div>
+</div></div>
+<div class="toolbar"><div class="content">
+<div class="toggle version-number" id="VersionNumber" data-target=".otherversionscontent">
+                                Version: <b>Unity 6.3 LTS</b> (6000.3)
+                                <div class="otherversionscontent" id="OtherVersionsContent" style="display: none;">
+<ul id="OtherVersionsContentUl"></ul>
+<div id="otherVersionsLegend"><ul>
+<li>
+<div id="supportedColour" class="legendBox"></div>Supported</li>
+<li>
+<div id="notFoundColour" class="legendBox"></div>Legacy</li>
+</ul></div>
+</div>
+<div id="VersionSwitcherArrow" class="arrow versionSwitcherArrow"></div>
+</div>
+<div class="lang-switcher"><div class="current toggle" data-target=".lang-list">
+<div class="lbl">Language
+:                <span class="b">English</span>
+</div>
+<div class="arrow"></div>
+<div class="lang-list" style="display:none;"><ul>
+<li><a href="/Manual/inspecting-scripts.html">English</a></li>
+<li><a href="/cn/current/Manual/inspecting-scripts.html">中文</a></li>
+<li><a href="/ja/current/Manual/inspecting-scripts.html">日本語</a></li>
+<li><a href="/kr/current/Manual/inspecting-scripts.html">한국어</a></li>
+</ul></div>
+</div></div>
+</div></div>
+<div class="mobileLogo"><a aria-label="go to the homepage" href="https://docs.unity3d.com"></a></div>
+</div>
+<div id="master-wrapper" class="master-wrapper clear">
+<div id="sidebar" class="sidebar"><div class="sidebar-wrap"><div class="content"><div class="sidebar-menu"><div class="toc" id="customScrollbar">
+<h2>Unity Manual</h2>
+<div class="search-form sidebar-search-form"><form action="30_search.html" method="get" class="apisearch">
+<input type="text" name="q" aria-label="Search manual documentation" placeholder="Search manual..." autosave="Unity Reference" results="5" class="sbox field" id="q"><input type="submit" id="mobileSearchBtn" class="submit" value="Search">
+</form></div>
+<div class="toggle version-number sidebar-version-switcher" id="VersionNumber" data-target=".otherversionscontent"><form id="otherVersionsContentMobileForm"><div class="ui-field-contain">
+<label for="select-native-4">Version: Unity 6.3 LTS</label><select name="select-native-4" id="versionsSelectMobile"><option>Select a different version</option>
+<optgroup id="versionsWithThisPageMobile" label="Versions with this page"></optgroup>
+<optgroup id="versionsWithoutThisPageMobile" label="Versions without this page"></optgroup></select>
+</div></form></div>
+<div class="lang-switcher"><div class="current toggle" data-target=".lang-list">
+<div class="lbl">Language
+:                <span class="b">English</span>
+</div>
+<div class="arrow"></div>
+<div class="lang-list" style="display:none;"><ul>
+<li><a href="/Manual/inspecting-scripts.html">English</a></li>
+<li><a href="/cn/current/Manual/inspecting-scripts.html">中文</a></li>
+<li><a href="/ja/current/Manual/inspecting-scripts.html">日本語</a></li>
+<li><a href="/kr/current/Manual/inspecting-scripts.html">한국어</a></li>
+</ul></div>
+</div></div>
+</div></div></div></div></div>
+<div id="content-wrap" class="content-wrap"><div class="content-block"><div class="content">
+<div class="section">
+<div class="breadcrumbs clear"><ul>
+<li><a href="scripting.html">Gameplay programming</a></li>
+<li><a href="scripting-get-started.html">Get started with programming in Unity</a></li>
+<li>Scripts in the Inspector window</li>
+</ul></div>
+<div class="mb20"><div class="nextprev clear">
+<div class="icon tt left mr1" data-distance="-40|-30|top">
+<span class="prev"><a aria-label="go to the previous page" href="creating-scripts.html"></a></span><div class="tip">Create scripts</div>
+</div>
+<div class="icon tt right" data-distance="-40|-30|top">
+<span class="next"><a aria-label="go to the next page" href="instanceid-to-entityid-migration.html"></a></span><div class="tip">Migrate from InstanceID to EntityId</div>
+</div>
+</div></div>
+<div id="_leavefeedback"></div>
+<h1>Scripts in the Inspector window</h1>
+<!--BeginSwitchLink--><!--EndSwitchLink-->
+<div class="clear"></div>
+
+<p>You can access fields from your script and assign values to them in the <strong>Inspector</strong> window. You can change the value of a script’s fields in the Editor while running in <a href="configurable-enter-play-mode.html">Play mode</a>. This shows the effects of changes directly without having to stop and restart. However, when you exit Play mode, the values of the fields reset to what they were before you entered Play mode.</p>
+
+<h2>Script assets in the Inspector window</h2>
+
+<p>When you select a script asset in the <strong>Project</strong> window, the <strong>Inspector</strong> window displays some basic information. You can view the name of the script <a href="script-compile-order-folders.html">assembly</a> and a preview of the contents of the script.</p>
+
+<p>
+<strong>Note</strong>: Although the <strong>Inspector</strong> window displays the contents of the script, you can’t edit the contents in the <strong>Inspector</strong> window.</p>
+
+<figure>
+<img src="../uploads/Main/ScriptInspector.png" alt="The script Inspector displaying an example script.">
+<figcaption>The script Inspector displaying an example script.</figcaption>
+</figure>
+
+<p>The script <strong>Inspector</strong> window also displays two buttons:</p>
+
+<table>
+<colgroup>
+<col style="text-align:left;">
+<col style="text-align:left;">
+</colgroup>
+
+<thead>
+<tr>
+	<th style="text-align:left;">Button</th>
+	<th style="text-align:left;">Description</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td style="text-align:left;"><strong>Open</strong></td>
+	<td style="text-align:left;">Same as double-clicking the script in the <strong>Project</strong> window, which opens the script in the currently configured external script editor. You can configure which external editor Unity uses to open your scripts in the <a href="preferences-external-tools.html">External Tools section of the Preferences window</a>.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><strong>Execution Order</strong></td>
+	<td style="text-align:left;">Opens the <a href="class-MonoManager.html">Script Execution Order section of the Project Settings window</a> where you can configure the order in which Unity executes your scripts.</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Script components in the Inspector window</h2>
+
+<p>You can use any <a href="class-MonoBehaviour.html"><code>MonoBehaviour</code></a> script as a <span class="tooltip" tabindex="0" ><a href="Components.html">component</a><span class="tooltiptext">A functional part of a GameObject. A GameObject can contain any number of components. Unity has many built-in components, and you can create your own by writing scripts that inherit from MonoBehaviour. <a class="tooltipMoreInfoLink" aria-label="Navigate to more info about UsingComponents.html" href="UsingComponents.html">More info</a><br/><span class="tooltipGlossaryLink">See in <a href="Glossary.html#component" aria-label="Go to glossary anchor for component">Glossary</a></span></span></span>, which means you can:</p>
+
+<ul>
+<li>Attach the script to <span class="tooltip" tabindex="0" ><a href="GameObjects.html">GameObjects</a><span class="tooltiptext">The fundamental object in Unity scenes, which can represent characters, props, scenery, cameras, waypoints, and more. A GameObject’s functionality is defined by the Components attached to it. <a class="tooltipMoreInfoLink" aria-label="Navigate to more info about class-GameObject.html" href="class-GameObject.html">More info</a><br/><span class="tooltipGlossaryLink">See in <a href="Glossary.html#GameObject" aria-label="Go to glossary anchor for GameObject">Glossary</a></span></span></span>.</li>
+<li>Edit the script’s properties and values in the <a href="UsingTheInspector.html">Inspector window</a>.</li>
+</ul>
+
+<p>The following example code declares a public field called <code>myName</code>. When you add this script to a GameObject in your scene, the field becomes visible in the <strong>Inspector</strong> window as a field labeled <strong>My Name</strong>. The default value of <code>none</code> declared in the script becomes the default value in the <strong>Inspector</strong> window, which you can change by typing into the field.</p>
+
+<pre><code class="lang-cs">using UnityEngine;
+
+public class MainPlayer : MonoBehaviour
+{
+    public string myName = &quot;none&quot;;
+
+    void Start()
+    {
+        Debug.Log(&quot;I am alive and my name is &quot; + myName);
+    }
+}
+</code></pre>
+
+<p>Each GameObject you attach your script component to can have a distinct value for the field.</p>
+
+<figure>
+<img src="../uploads/Main/EditingVarInspector.png" alt="A public string field editable in the Inspector window.">
+<figcaption>A public string field editable in the Inspector window.</figcaption>
+</figure>
+
+<p>Field names are converted to <strong>Inspector</strong> window labels according to the rules described in <a href="inspecting-scripts.html#field-name-label-conversion">Field name to label conversion</a>. These changes affect only the label displayed in the <strong>Inspector</strong> window. In your code, always use the field name.</p>
+
+<p>If you edit the <strong>My Name</strong> value in the <strong>Inspector</strong> window and then enter Play mode, the message in the <strong>Console</strong> window includes the text that you entered.</p>
+
+<figure>
+<img src="../uploads/Main/DebugLogMessage.png" alt="A debug message appears in the Unity console, which reads I am alive and my name is Earl.">
+<figcaption>A debug message appears in the Unity console, which reads “I am alive and my name is Earl”.</figcaption>
+</figure>
+
+<h2>Public and private fields</h2>
+
+<p>All <code>public</code> fields are editable in the <strong>Inspector</strong> window by default. To prevent a public field from being displayed in the <strong>Inspector</strong> window, add the <a href="../ScriptReference/HideInInspector.html"><code>HideInInspector</code></a> attribute to it. To make a <code>private</code> field editable in the <strong>Inspector</strong> window, add the <a href="../ScriptReference/SerializeField.html"><code>SerializeField</code></a> attribute to it. </p>
+
+<p><a name="object-reference-fields" aria-hidden="true"></a></p>
+
+<h2>Object reference fields</h2>
+
+<p>In addition to simple types such as <code>bool</code>, <code>string</code>, and <code>int</code>, you can make any field whose type inherits from <a href="class-Object.html"><code>UnityEngine.Object</code></a> editable in the <strong>Inspector</strong> window. This includes all built-in component types (such as <a href="class-Transform.html">Transform</a>, <a href="class-AudioSource.html">AudioSource</a>, <span class="tooltip" tabindex="0" ><a href="class-Camera.html">Camera</a><span class="tooltiptext">A component which creates an image of a particular viewpoint in your scene. The output is either drawn to the screen or captured as a texture. <a class="tooltipMoreInfoLink" aria-label="Navigate to more info about CamerasOverview.html" href="CamerasOverview.html">More info</a><br/><span class="tooltipGlossaryLink">See in <a href="Glossary.html#Camera" aria-label="Go to glossary anchor for Camera">Glossary</a></span></span></span>, <a href="class-Light.html">Light</a>), your own <code>MonoBehaviour</code> script types, and many asset types. For information about which field types Unity can serialize and display in the <strong>Inspector</strong> window, refer to <a href="script-serialization-rules.html">Serialization rules</a>.</p>
+
+<p>You can drag objects into fields of script components in the <strong>Inspector</strong> window to assign references to objects. For example, if you create a public <code>Transform</code> field in your script and add the script to one GameObject, you can drag another GameObject into that field from the <strong>Inspector</strong> window. You can then access the GameObject at runtime in your script.</p>
+
+<p>The following <code>Follow</code> script makes one GameObject follow another:</p>
+
+<pre><code class="lang-cs">using UnityEngine;
+
+public class Follow : MonoBehaviour
+{
+    public Transform objectToFollow;
+    public float followSpeed = 1;
+
+    void Update()
+    {
+        // Calculate the distance to the target object and move a small portion of it each frame.
+        var delta = objectToFollow.position - transform.position;
+        transform.position += delta * Time.deltaTime * followSpeed;
+    }
+}
+</code></pre>
+
+<p>The script has a public field of type <code>Transform</code> which appears in the Editor as an assignable field. You can drag a different GameObject from the <strong>Hierarchy</strong> window into this field, and the Editor assigns a reference to the Transform component attached to that GameObject.</p>
+
+<p>In the following screenshot, the script is on the <code>Sphere</code> GameObject, and the <code>Cube</code> GameObject is assigned to the <strong>Object To Follow</strong> field through the <strong>Inspector</strong> window.</p>
+
+<figure>
+<img src="../uploads/Main/UnityObjectInspectorField.png" alt="The Sphere GameObject has a public field that refers to the Transform of the Cube GameObject.">
+<figcaption>The Sphere GameObject has a public field that refers to the Transform of the Cube GameObject.</figcaption>
+</figure>
+
+<p><a name="default-object-references" aria-hidden="true"></a></p>
+
+<h2>Default object references</h2>
+
+<p>If you define public <a href="../ScriptReference/Object.html">Object</a> fields that can be <a href="#object-reference-fields">assigned in the Editor</a> in your <code>MonoBehaviour</code> script, you can set up default references for these fields. The default reference fields are visible in the <strong>Inspector</strong> window when you select the script asset in the <strong>Project</strong> window.</p>
+
+<figure>
+<img src="../uploads/Main/MonoBehaviourDefaultReferences.png" alt="A MonoBehaviour script with three AudioClip fields. The default references for these fields are shown unset.">
+<figcaption>A MonoBehaviour script with three AudioClip fields. The default references for these fields are shown unset.</figcaption>
+</figure>
+
+<p>In the previous example, there are three public <code>AudioClip</code> fields without default references assigned. You can assign an <code>AudioClip</code> to each of these default reference fields.</p>
+
+<p>If you assign default references, Unity applies them when you add your <code>MonoBehaviour</code> as a component to a GameObject, or when you reset an existing instance of your <code>MonoBehaviour</code> on a GameObject to its default values.</p>
+
+<p>
+<strong>Note</strong>: There’s no ongoing link between the default references and the references on <code>MonoBehaviour</code> instances on GameObjects. If you change the default references, Unity doesn’t update the references on existing GameObjects.</p>
+
+<p>Other types of fields that are editable in the <strong>Inspector</strong> window and that don’t inherit from <code>UnityEngine.Object</code> (for example, public <code>string</code> or <code>int</code> fields) don’t have default reference fields in the <strong>Inspector</strong> window. Instead, they take their default values from the script itself.</p>
+
+<h2>Unassigned reference exceptions</h2>
+
+<p>If your code uses a member of a <a href="class-Object.html"><code>UnityEngine.Object</code></a> field that’s not assigned in the <strong>Inspector</strong> window, Unity throws an exception. In the Editor, Unity throws an <a href="../ScriptReference/UnassignedReferenceException.html"><code>UnassignedReferenceException</code></a> with a message that names the field and the script that contains it. In a built player, Unity throws a <code>NullReferenceException</code>.</p>
+
+<p>
+<code>UnassignedReferenceException</code> doesn’t derive from <code>NullReferenceException</code>, so a <code>catch (NullReferenceException)</code> block doesn’t catch it in the Editor. To handle an unassigned field, check whether the field is <code>null</code> before you use it, as shown in the following example:</p>
+
+<pre><code class="lang-cs">using UnityEngine;
+
+public class LightColorSetter : MonoBehaviour
+{
+    // Assign this field in the Inspector window.
+    public Light myLight; 
+    void Start()
+    {
+        if (myLight == null)
+        {
+            Debug.Log(&quot;myLight isn't set in the Inspector window.&quot;);
+            return;
+        }
+        myLight.color = Color.yellow;
+    }
+}
+</code></pre>
+
+<p>In this example, <code>myLight</code> is a <code>Light</code> field that you need to set in the <strong>Inspector</strong> window. If you don’t set it, the <code>null</code> check is <code>true</code>, and the code logs a message that reminds you to set the field instead of throwing an exception.</p>
+
+<p><a name="field-name-label-conversion" aria-hidden="true"></a></p>
+
+<h2>Field name to label conversion</h2>
+
+<p>Unity converts C# field names to labels in the <strong>Inspector</strong> window according to a set of rules. For example, Unity converts the field names in the previous examples from <code>myName</code> to <strong>My Name</strong>, and from <code>objectToFollow</code> to <strong>Object To Follow</strong>. The rules are as follows:</p>
+
+<ul>
+<li>Remove an <code>m_</code> or <code>_</code> prefix.</li>
+<li>Remove a <code>k</code> prefix if an uppercase letter follows it, for example <code>kMaxSpeed</code>.</li>
+<li>Capitalize the first letter.</li>
+<li>Add a space between lowercase and uppercase characters.</li>
+<li>Add a space between an acronym and an uppercase character at the beginning of the next word.</li>
+</ul>
+
+<p>Unity doesn’t apply these rules to some special cases, such as <code>iPad</code> or <code>x64</code>.</p>
+
+<h2>Additional resources</h2>
+
+<ul>
+<li><a href="Components.html">Introduction to components</a></li>
+<li><a href="UsingTheInspector.html">Inspector window reference</a></li>
+<li><a href="script-serialization.html">Script serialization</a></li>
+</ul>
+<div id="_content"></div>
+<div class="nextprev clear">
+<div class="icon tt left mr1" data-distance="-40|-30|top">
+<span class="prev"><a aria-label="go to the previous page" href="creating-scripts.html"></a></span><div class="tip">Create scripts</div>
+</div>
+<div class="icon tt right" data-distance="-40|-30|top">
+<span class="next"><a aria-label="go to the next page" href="instanceid-to-entityid-migration.html"></a></span><div class="tip">Migrate from InstanceID to EntityId</div>
+</div>
+</div>
+</div>
+<div class="footer-wrapper"><div class="footer clear">
+<div class="copy">Copyright ©2005-2026 Unity Technologies. All rights reserved. Built from job ID 80548454. Built on: 2026-11-22.</div>
+<div class="menu">
+<a href="https://learn.unity.com/">Tutorials</a><a href="https://answers.unity3d.com">Community Answers</a><a href="https://support.unity3d.com/hc/en-us">Knowledge Base</a><a href="https://forum.unity3d.com">Forums</a><a href="https://unity3d.com/asset-store">Asset Store</a><a href="https://docs.unity3d.com/Manual/TermsOfUse.html">Terms of use</a><a href="https://unity.com/legal">Legal</a><a href="https://unity.com/legal/privacy-policy">Privacy Policy</a><a href="https://unity.com/legal/cookie-policy">Cookies</a><a href="https://unity.com/legal/docs-terms">Documentation Terms of Use</a><a href="https://unity.com/legal/do-not-sell-my-personal-information">Do Not Sell or Share My Personal Information</a><div id="ot-sdk-btn-container"><a id="ot-sdk-btn" class="ot-sdk-show-settings" href="javascript:void(0);">Your Privacy Choices (Cookie Settings)</a></div>
+</div>
+</div></div>
+</div></div></div>
+</div>
+</body>
+</html>

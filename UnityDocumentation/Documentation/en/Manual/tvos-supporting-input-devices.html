@@ -1,0 +1,233 @@
+<!DOCTYPE html><html lang="en" class="no-js">
+<head>
+<meta content="text/html; charset=UTF-8" http-equiv="Content-Type">
+<script type="text/javascript" src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" charset="UTF-8" data-domain-script="6e91be4c-3145-4ea2-aa64-89d716064836" data-dLayer-ignore="true" data-document-language="true"></script><script type="text/javascript">function OptanonWrapper() {}</script><script>window.dataLayer = window.dataLayer || []; dataLayer.push({ event: 'dataLayer-initialized', user: { user_unity_id: undefined, user_logged_in: 'no' }, environment: { environment_locale: 'en-us', environment_currency: undefined }});</script><script>var offline=(location.href.indexOf('docs.unity3d.com')==-1)?true:false;if(!offline){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);  })(window,document,'script','dataLayer','GTM-5V25JL6');}</script><link href="https://fonts.googleapis.com/css?family=Roboto&amp;display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unity - Manual: Input devices on tvOS</title>
+<meta property="og:image" content="https://unity3d.com/files/images/ogimg.jpg">
+<meta name="author" content="Unity Technologies">
+<meta property="relative-path-to-manual" content="">
+<meta property="version-switcher-versions-with-this-page" content="Versions with this page:">
+<meta property="version-switcher-versions-without-this-page" content="Versions without this page:">
+<meta property="version-switcher-supported" content="Supported">
+<meta property="version-switcher-legacy" content="Legacy">
+<link rel="shortcut icon" href="https://unity.com/themes/contrib/unity_base/images/favicons/favicon.ico">
+<link rel="icon" type="image/png" href="../StaticFilesManual/images/favicons/favicon.png">
+<link rel="apple-touch-icon-precomposed" sizes="152x152" href="../StaticFilesManual/images/favicons/apple-touch-icon-152x152.png">
+<link rel="apple-touch-icon-precomposed" sizes="144x144" href="../StaticFilesManual/images/favicons/apple-touch-icon-144x144.png">
+<link rel="apple-touch-icon-precomposed" sizes="120x120" href="../StaticFilesManual/images/favicons/apple-touch-icon-120x120.png">
+<link rel="apple-touch-icon-precomposed" sizes="114x114" href="../StaticFilesManual/images/favicons/apple-touch-icon-114x114.png">
+<link rel="apple-touch-icon-precomposed" sizes="72x72" href="../StaticFilesManual/images/favicons/apple-touch-icon-72x72.png">
+<link rel="apple-touch-icon-precomposed" href="../StaticFilesManual/images/favicons/apple-touch-icon.png">
+<link rel="canonical" href="https://docs.unity3d.com/6000.3/Documentation/Manual/tvos-supporting-input-devices.html">
+<meta name="msapplication-TileColor" content="#222c37">
+<meta name="msapplication-TileImage" content="../StaticFilesManual/images/favicons/tileicon-144x144.png">
+<script type="text/javascript" src="/StaticFilesConfig/UnityVersionsInfo.js"></script><script type="text/javascript" src="../StaticFilesManual/js/jquery.js?ts=20261122"></script><script type="text/javascript" src="../StaticFilesManual/js/core.js?ts=20261122"></script><script type="text/javascript" src="../StaticFilesManual/js/image-comp.js?ts=20261122"></script><script type="text/javascript" src="docdata/toc.js?ts=20261122"></script><script type="text/javascript" src="docdata/global_toc.js?ts=20261122"></script><link rel="stylesheet" type="text/css" href="../StaticFilesManual/css/core.css?ts=20261122">
+<link rel="stylesheet" type="text/css" href="../StaticFilesManual/css/icons.css?ts=20261122">
+<link rel="stylesheet" href="../StaticFilesManual/css/prism.css">
+<script src="../StaticFilesManual/js/prism.js"></script><script src="/StaticFilesConfig/feedback/feedback.js"></script><script src="../StaticFilesManual/js/jquery.sidebar.min.js"></script><link rel="stylesheet" href="../StaticFilesManual/css/mobileoptimisation.css">
+<script src="../StaticFilesManual/js/mobileoptimisation.js"></script>
+</head>
+<body>
+<div id="DocsAnalyticsData" data-area="none" data-pagetype="manual"></div>
+<div class="header-wrapper">
+<div id="header" class="header"><div class="content">
+<div class="spacer"><div class="menu">
+<div id="nav-open" for="nav-input"><span></span></div>
+<div class="logo"><a aria-label="go to the homepage" href="https://docs.unity3d.com"></a></div>
+<div class="search-form"><form action="30_search.html" method="get" class="apisearch">
+<input type="text" name="q" aria-label="Search manual documentation" placeholder="Search manual..." autosave="Unity Reference" results="5" class="sbox field" id="q"><input type="submit" class="submit">
+</form></div>
+<ul>
+<li><a href="index.html" class="selected">Manual</a></li>
+<li><a href="../ScriptReference/index.html">Scripting API</a></li>
+</ul>
+</div></div>
+<div class="more">
+<div class="filler"></div>
+<ul><li><a href="https://unity.com/">unity.com</a></li></ul>
+</div>
+</div></div>
+<div class="toolbar"><div class="content">
+<div class="toggle version-number" id="VersionNumber" data-target=".otherversionscontent">
+                                Version: <b>Unity 6.3 LTS</b> (6000.3)
+                                <div class="otherversionscontent" id="OtherVersionsContent" style="display: none;">
+<ul id="OtherVersionsContentUl"></ul>
+<div id="otherVersionsLegend"><ul>
+<li>
+<div id="supportedColour" class="legendBox"></div>Supported</li>
+<li>
+<div id="notFoundColour" class="legendBox"></div>Legacy</li>
+</ul></div>
+</div>
+<div id="VersionSwitcherArrow" class="arrow versionSwitcherArrow"></div>
+</div>
+<div class="lang-switcher"><div class="current toggle" data-target=".lang-list">
+<div class="lbl">Language
+:                <span class="b">English</span>
+</div>
+<div class="arrow"></div>
+<div class="lang-list" style="display:none;"><ul>
+<li><a href="/Manual/tvos-supporting-input-devices.html">English</a></li>
+<li><a href="/cn/current/Manual/tvos-supporting-input-devices.html">中文</a></li>
+<li><a href="/ja/current/Manual/tvos-supporting-input-devices.html">日本語</a></li>
+<li><a href="/kr/current/Manual/tvos-supporting-input-devices.html">한국어</a></li>
+</ul></div>
+</div></div>
+</div></div>
+<div class="mobileLogo"><a aria-label="go to the homepage" href="https://docs.unity3d.com"></a></div>
+</div>
+<div id="master-wrapper" class="master-wrapper clear">
+<div id="sidebar" class="sidebar"><div class="sidebar-wrap"><div class="content"><div class="sidebar-menu"><div class="toc" id="customScrollbar">
+<h2>Unity Manual</h2>
+<div class="search-form sidebar-search-form"><form action="30_search.html" method="get" class="apisearch">
+<input type="text" name="q" aria-label="Search manual documentation" placeholder="Search manual..." autosave="Unity Reference" results="5" class="sbox field" id="q"><input type="submit" id="mobileSearchBtn" class="submit" value="Search">
+</form></div>
+<div class="toggle version-number sidebar-version-switcher" id="VersionNumber" data-target=".otherversionscontent"><form id="otherVersionsContentMobileForm"><div class="ui-field-contain">
+<label for="select-native-4">Version: Unity 6.3 LTS</label><select name="select-native-4" id="versionsSelectMobile"><option>Select a different version</option>
+<optgroup id="versionsWithThisPageMobile" label="Versions with this page"></optgroup>
+<optgroup id="versionsWithoutThisPageMobile" label="Versions without this page"></optgroup></select>
+</div></form></div>
+<div class="lang-switcher"><div class="current toggle" data-target=".lang-list">
+<div class="lbl">Language
+:                <span class="b">English</span>
+</div>
+<div class="arrow"></div>
+<div class="lang-list" style="display:none;"><ul>
+<li><a href="/Manual/tvos-supporting-input-devices.html">English</a></li>
+<li><a href="/cn/current/Manual/tvos-supporting-input-devices.html">中文</a></li>
+<li><a href="/ja/current/Manual/tvos-supporting-input-devices.html">日本語</a></li>
+<li><a href="/kr/current/Manual/tvos-supporting-input-devices.html">한국어</a></li>
+</ul></div>
+</div></div>
+</div></div></div></div></div>
+<div id="content-wrap" class="content-wrap"><div class="content-block"><div class="content">
+<div class="section">
+<div class="breadcrumbs clear"><ul>
+<li><a href="PlatformSpecific.html">Platform development  </a></li>
+<li><a href="tvOS-introducing.html">tvOS</a></li>
+<li><a href="tvOS-developing.html">Developing for tvOS</a></li>
+<li><a href="tvos-input.html">Input for tvOS</a></li>
+<li>Input devices on tvOS</li>
+</ul></div>
+<div class="mb20"><div class="nextprev clear">
+<div class="icon tt left mr1" data-distance="-40|-30|top">
+<span class="prev"><a aria-label="go to the previous page" href="tvos-input.html"></a></span><div class="tip">Input for tvOS</div>
+</div>
+<div class="icon tt right" data-distance="-40|-30|top">
+<span class="next"><a aria-label="go to the next page" href="tvos-remap-mfi-controller-buttons.html"></a></span><div class="tip">Remap buttons for a MFi controller</div>
+</div>
+</div></div>
+<div id="_leavefeedback"></div>
+<h1>Input devices on tvOS</h1>
+<!--BeginSwitchLink--><!--EndSwitchLink-->
+<div class="clear"></div>
+
+<p>tvOS supports two primary input devices: the Apple TV Remote and Made for iOS (MFi) controllers. This page provides an overview of the input devices and how to support them in your Unity application.</p>
+
+<p>
+<strong>Note</strong>: Unity handles these input devices through the <a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@latest">Input System package</a>, which is enabled by default for new projects. Unity also supports the legacy <span class="tooltip" tabindex="0" ><a href="class-InputManager.html">Input Manager</a><span class="tooltiptext">Settings where you can define all the different input axes, buttons and controls for your project. <a class="tooltipMoreInfoLink" aria-label="Navigate to more info about class-InputManager.html" href="class-InputManager.html">More info</a><br/><span class="tooltipGlossaryLink">See in <a href="Glossary.html#InputManager" aria-label="Go to glossary anchor for InputManager">Glossary</a></span></span></span> for existing projects. You can choose between the two input solutions through <strong>tvOS Player settings</strong> &gt; <strong>Other Settings</strong> &gt; <strong>Configuration</strong> &gt; <a href="tvos-player-settings.html#Configuration"><strong>Active Input Handling</strong></a>.</p>
+
+<h2>Apple TV Remote</h2>
+
+<p>The Apple TV Remote is a multi-purpose input device that works as a traditional menu navigation controller, app controller, and as a touch gesture device. Unity routes Apple TV Remote input to corresponding Unity APIs performing no further processing on the input. Your application might need some adjustments to its input scheme to leverage the Apple TV Remote’s specific input features. For example, your application can treat it as a traditional application controller with one analog axis and an extra action button. For specific Apple guidelines on using the Apple TV Remote, refer to <a href="https://developer.apple.com/design/human-interface-guidelines/remotes">Remotes</a>.</p>
+
+<h3>Apple TV Remote feature reference</h3>
+
+<p>Use the following reference table to understand and access specific TV Remote features when using the <a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@latest">Input System</a> package.</p>
+
+<table>
+<colgroup>
+<col style="text-align:left;">
+<col style="text-align:left;">
+</colgroup>
+
+<thead>
+<tr>
+	<th style="text-align:left;"><strong>Feature</strong></th>
+	<th style="text-align:left;"><strong>Description</strong></th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td style="text-align:left;"><strong>Touch area</strong></td>
+	<td style="text-align:left;">To access touch information on the Apple TV Remote (first generation) use <a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@latest/index.html?subfolder=/api/UnityEngine.InputSystem.EnhancedTouch.Touch.html"><code>UnityEngine.InputSystem.EnhancedTouch.Touch</code></a>.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><strong>Touch area press</strong></td>
+	<td style="text-align:left;">A press of the touch area on the Apple TV Remote (first generation) maps to <a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@latest/index.html?subfolder=/api/UnityEngine.InputSystem.Gamepad.html#UnityEngine_InputSystem_Gamepad_aButton">Gamepad button A</a>.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><strong>Swipe to the edge of the remote</strong></td>
+	<td style="text-align:left;">A swipe on the Apple TV Remote (first generation) generates <a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@latest/index.html?subfolder=/api/UnityEngine.InputSystem.Gamepad.html#UnityEngine_InputSystem_Gamepad_dpad">directional pad (D-pad)</a> up/down/left/right button presses.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><strong>Clickpad</strong></td>
+	<td style="text-align:left;">The Clickpad on the Apple TV Remote (second generation) generates <a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@latest/index.html?subfolder=/api/UnityEngine.InputSystem.Gamepad.html#UnityEngine_InputSystem_Gamepad_dpad">directional pad (D-pad)</a> button presses. Pressing the centre of the clickpad generates a <a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@latest/index.html?subfolder=/api/UnityEngine.InputSystem.Gamepad.html#UnityEngine_InputSystem_Gamepad_aButton">Gamepad button A</a> press.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><strong>Play/Pause button</strong></td>
+	<td style="text-align:left;">A press of the Play/Pause button generates a <a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@latest/index.html?subfolder=/api/UnityEngine.InputSystem.Gamepad.html#UnityEngine_InputSystem_Gamepad_xButton">button X</a> press.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><strong>Menu button long press</strong></td>
+	<td style="text-align:left;">A long press calls the tvOS task switcher. You can’t override this behavior.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><strong>Menu button short press</strong></td>
+	<td style="text-align:left;">You can process short taps of the menu buttons using <a href="../ScriptReference/tvOS.Remote-allowExitToHome.html">UnityEngine.tvOS.Remote.allowExitToHome</a>. When <a href="../ScriptReference/tvOS.Remote-allowExitToHome.html">allowExitToHome</a> is true, pressing the Menu button on the remote causes the application to exit and return to the system home screen. This allows users to quickly navigate away from the application. When <a href="../ScriptReference/tvOS.Remote-allowExitToHome.html">allowExitToHome</a> is set to false, the application handles the Menu button press. In this case, define custom behavior for the button such as opening an in-app menu or performing another action.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><strong>Gyroscope</strong></td>
+	<td style="text-align:left;">Gyroscope functionality isn’t supported when developing for tvOS with Unity.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><strong>Accelerometer</strong></td>
+	<td style="text-align:left;">Accelerometer functionality isn’t supported when developing for tvOS with Unity.</td>
+</tr>
+</tbody>
+</table>
+
+<h3>Apple TV Remote Scripting API</h3>
+
+<p>You can control the Apple TV Remote operational modes via a dedicated API. For more information, refer to <a href="../ScriptReference/tvOS.Remote.html">Remote</a>.</p>
+
+<h2>Made for iOS controllers</h2>
+
+<p>Unity supports Made for iOS (MFi) controllers when developing for iOS and tvOS. MFi devices are a set of controllers and devices that are certified to work across Apple devices. MFi controllers offer out of the box input mappings, or you can set up custom mappings using the <a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@latest">Unity Input System package</a>. For more information, refer to <a href="tvos-remap-mfi-controller-buttons.html">Remap buttons for a MFi controller</a>.</p>
+
+<p>
+<strong>Note</strong>: When developing for tvOS, up to two additional wireless MFi controllers can be connected to an Apple TV device. Your application can use the controllers in the same way as iOS MFi controllers, but you must ensure its usability with the Apple TV Remote alone.</p>
+
+<h2>Additional resources</h2>
+
+<ul>
+<li><a href="input-introduction.html">Introduction to Input</a></li>
+<li><a href="tvos-remap-mfi-controller-buttons.html">Remap buttons for a MFi controller</a></li>
+<li><a href="https://docs.unity3d.com/Packages/com.unity.inputsystem@latest">Input System</a></li>
+<li><a href="../ScriptReference/tvOS.Remote.html">Remote</a></li>
+<li><a href="ios-input.html">Input for iOS devices</a></li>
+</ul>
+<div id="_content"></div>
+<div class="nextprev clear">
+<div class="icon tt left mr1" data-distance="-40|-30|top">
+<span class="prev"><a aria-label="go to the previous page" href="tvos-input.html"></a></span><div class="tip">Input for tvOS</div>
+</div>
+<div class="icon tt right" data-distance="-40|-30|top">
+<span class="next"><a aria-label="go to the next page" href="tvos-remap-mfi-controller-buttons.html"></a></span><div class="tip">Remap buttons for a MFi controller</div>
+</div>
+</div>
+</div>
+<div class="footer-wrapper"><div class="footer clear">
+<div class="copy">Copyright ©2005-2026 Unity Technologies. All rights reserved. Built from job ID 80548454. Built on: 2026-11-22.</div>
+<div class="menu">
+<a href="https://learn.unity.com/">Tutorials</a><a href="https://answers.unity3d.com">Community Answers</a><a href="https://support.unity3d.com/hc/en-us">Knowledge Base</a><a href="https://forum.unity3d.com">Forums</a><a href="https://unity3d.com/asset-store">Asset Store</a><a href="https://docs.unity3d.com/Manual/TermsOfUse.html">Terms of use</a><a href="https://unity.com/legal">Legal</a><a href="https://unity.com/legal/privacy-policy">Privacy Policy</a><a href="https://unity.com/legal/cookie-policy">Cookies</a><a href="https://unity.com/legal/docs-terms">Documentation Terms of Use</a><a href="https://unity.com/legal/do-not-sell-my-personal-information">Do Not Sell or Share My Personal Information</a><div id="ot-sdk-btn-container"><a id="ot-sdk-btn" class="ot-sdk-show-settings" href="javascript:void(0);">Your Privacy Choices (Cookie Settings)</a></div>
+</div>
+</div></div>
+</div></div></div>
+</div>
+</body>
+</html>

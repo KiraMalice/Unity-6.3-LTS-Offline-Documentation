@@ -1,0 +1,333 @@
+<!DOCTYPE html><html lang="en" class="no-js">
+<head>
+<meta content="text/html; charset=UTF-8" http-equiv="Content-Type">
+<script type="text/javascript" src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" charset="UTF-8" data-domain-script="6e91be4c-3145-4ea2-aa64-89d716064836" data-dLayer-ignore="true" data-document-language="true"></script><script type="text/javascript">function OptanonWrapper() {}</script><script>window.dataLayer = window.dataLayer || []; dataLayer.push({ event: 'dataLayer-initialized', user: { user_unity_id: undefined, user_logged_in: 'no' }, environment: { environment_locale: 'en-us', environment_currency: undefined }});</script><script>var offline=(location.href.indexOf('docs.unity3d.com')==-1)?true:false;if(!offline){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);  })(window,document,'script','dataLayer','GTM-5V25JL6');}</script><link href="https://fonts.googleapis.com/css?family=Roboto&amp;display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unity - Manual: Console window reference</title>
+<meta property="og:image" content="https://unity3d.com/files/images/ogimg.jpg">
+<meta name="author" content="Unity Technologies">
+<meta property="relative-path-to-manual" content="">
+<meta property="version-switcher-versions-with-this-page" content="Versions with this page:">
+<meta property="version-switcher-versions-without-this-page" content="Versions without this page:">
+<meta property="version-switcher-supported" content="Supported">
+<meta property="version-switcher-legacy" content="Legacy">
+<link rel="shortcut icon" href="https://unity.com/themes/contrib/unity_base/images/favicons/favicon.ico">
+<link rel="icon" type="image/png" href="../StaticFilesManual/images/favicons/favicon.png">
+<link rel="apple-touch-icon-precomposed" sizes="152x152" href="../StaticFilesManual/images/favicons/apple-touch-icon-152x152.png">
+<link rel="apple-touch-icon-precomposed" sizes="144x144" href="../StaticFilesManual/images/favicons/apple-touch-icon-144x144.png">
+<link rel="apple-touch-icon-precomposed" sizes="120x120" href="../StaticFilesManual/images/favicons/apple-touch-icon-120x120.png">
+<link rel="apple-touch-icon-precomposed" sizes="114x114" href="../StaticFilesManual/images/favicons/apple-touch-icon-114x114.png">
+<link rel="apple-touch-icon-precomposed" sizes="72x72" href="../StaticFilesManual/images/favicons/apple-touch-icon-72x72.png">
+<link rel="apple-touch-icon-precomposed" href="../StaticFilesManual/images/favicons/apple-touch-icon.png">
+<link rel="canonical" href="https://docs.unity3d.com/6000.3/Documentation/Manual/Console.html">
+<meta name="msapplication-TileColor" content="#222c37">
+<meta name="msapplication-TileImage" content="../StaticFilesManual/images/favicons/tileicon-144x144.png">
+<script type="text/javascript" src="/StaticFilesConfig/UnityVersionsInfo.js"></script><script type="text/javascript" src="../StaticFilesManual/js/jquery.js?ts=20261122"></script><script type="text/javascript" src="../StaticFilesManual/js/core.js?ts=20261122"></script><script type="text/javascript" src="../StaticFilesManual/js/image-comp.js?ts=20261122"></script><script type="text/javascript" src="docdata/toc.js?ts=20261122"></script><script type="text/javascript" src="docdata/global_toc.js?ts=20261122"></script><link rel="stylesheet" type="text/css" href="../StaticFilesManual/css/core.css?ts=20261122">
+<link rel="stylesheet" type="text/css" href="../StaticFilesManual/css/icons.css?ts=20261122">
+<link rel="stylesheet" href="../StaticFilesManual/css/prism.css">
+<script src="../StaticFilesManual/js/prism.js"></script><script src="/StaticFilesConfig/feedback/feedback.js"></script><script src="../StaticFilesManual/js/jquery.sidebar.min.js"></script><link rel="stylesheet" href="../StaticFilesManual/css/mobileoptimisation.css">
+<script src="../StaticFilesManual/js/mobileoptimisation.js"></script>
+</head>
+<body>
+<div id="DocsAnalyticsData" data-area="none" data-pagetype="manual"></div>
+<div class="header-wrapper">
+<div id="header" class="header"><div class="content">
+<div class="spacer"><div class="menu">
+<div id="nav-open" for="nav-input"><span></span></div>
+<div class="logo"><a aria-label="go to the homepage" href="https://docs.unity3d.com"></a></div>
+<div class="search-form"><form action="30_search.html" method="get" class="apisearch">
+<input type="text" name="q" aria-label="Search manual documentation" placeholder="Search manual..." autosave="Unity Reference" results="5" class="sbox field" id="q"><input type="submit" class="submit">
+</form></div>
+<ul>
+<li><a href="index.html" class="selected">Manual</a></li>
+<li><a href="../ScriptReference/index.html">Scripting API</a></li>
+</ul>
+</div></div>
+<div class="more">
+<div class="filler"></div>
+<ul><li><a href="https://unity.com/">unity.com</a></li></ul>
+</div>
+</div></div>
+<div class="toolbar"><div class="content">
+<div class="toggle version-number" id="VersionNumber" data-target=".otherversionscontent">
+                                Version: <b>Unity 6.3 LTS</b> (6000.3)
+                                <div class="otherversionscontent" id="OtherVersionsContent" style="display: none;">
+<ul id="OtherVersionsContentUl"></ul>
+<div id="otherVersionsLegend"><ul>
+<li>
+<div id="supportedColour" class="legendBox"></div>Supported</li>
+<li>
+<div id="notFoundColour" class="legendBox"></div>Legacy</li>
+</ul></div>
+</div>
+<div id="VersionSwitcherArrow" class="arrow versionSwitcherArrow"></div>
+</div>
+<div class="lang-switcher"><div class="current toggle" data-target=".lang-list">
+<div class="lbl">Language
+:                <span class="b">English</span>
+</div>
+<div class="arrow"></div>
+<div class="lang-list" style="display:none;"><ul>
+<li><a href="/Manual/Console.html">English</a></li>
+<li><a href="/cn/current/Manual/Console.html">中文</a></li>
+<li><a href="/ja/current/Manual/Console.html">日本語</a></li>
+<li><a href="/kr/current/Manual/Console.html">한국어</a></li>
+</ul></div>
+</div></div>
+</div></div>
+<div class="mobileLogo"><a aria-label="go to the homepage" href="https://docs.unity3d.com"></a></div>
+</div>
+<div id="master-wrapper" class="master-wrapper clear">
+<div id="sidebar" class="sidebar"><div class="sidebar-wrap"><div class="content"><div class="sidebar-menu"><div class="toc" id="customScrollbar">
+<h2>Unity Manual</h2>
+<div class="search-form sidebar-search-form"><form action="30_search.html" method="get" class="apisearch">
+<input type="text" name="q" aria-label="Search manual documentation" placeholder="Search manual..." autosave="Unity Reference" results="5" class="sbox field" id="q"><input type="submit" id="mobileSearchBtn" class="submit" value="Search">
+</form></div>
+<div class="toggle version-number sidebar-version-switcher" id="VersionNumber" data-target=".otherversionscontent"><form id="otherVersionsContentMobileForm"><div class="ui-field-contain">
+<label for="select-native-4">Version: Unity 6.3 LTS</label><select name="select-native-4" id="versionsSelectMobile"><option>Select a different version</option>
+<optgroup id="versionsWithThisPageMobile" label="Versions with this page"></optgroup>
+<optgroup id="versionsWithoutThisPageMobile" label="Versions without this page"></optgroup></select>
+</div></form></div>
+<div class="lang-switcher"><div class="current toggle" data-target=".lang-list">
+<div class="lbl">Language
+:                <span class="b">English</span>
+</div>
+<div class="arrow"></div>
+<div class="lang-list" style="display:none;"><ul>
+<li><a href="/Manual/Console.html">English</a></li>
+<li><a href="/cn/current/Manual/Console.html">中文</a></li>
+<li><a href="/ja/current/Manual/Console.html">日本語</a></li>
+<li><a href="/kr/current/Manual/Console.html">한국어</a></li>
+</ul></div>
+</div></div>
+</div></div></div></div></div>
+<div id="content-wrap" class="content-wrap"><div class="content-block"><div class="content">
+<div class="section">
+<div class="breadcrumbs clear"><ul>
+<li><a href="unity-editor.html">Unity Editor interface</a></li>
+<li><a href="editor-windows-views-reference.html">Unity Editor windows and views reference</a></li>
+<li><a href="console-window.html">Console window</a></li>
+<li>Console window reference</li>
+</ul></div>
+<div class="mb20"><div class="nextprev clear">
+<div class="icon tt left mr1" data-distance="-40|-30|top">
+<span class="prev"><a aria-label="go to the previous page" href="stack-trace.html"></a></span><div class="tip">Stack trace logging</div>
+</div>
+<div class="icon tt right" data-distance="-40|-30|top">
+<span class="next"><a aria-label="go to the next page" href="BackgroundTasksWindow.html"></a></span><div class="tip">Background Tasks window reference</div>
+</div>
+</div></div>
+<div id="_leavefeedback"></div>
+<h1>Console window reference</h1>
+<!--BeginSwitchLink--><!--EndSwitchLink-->
+<div class="clear"></div>
+
+<p>The <strong>Console</strong> window displays errors, warnings, and other messages the Unity Editor generates. These errors and warnings help you find issues in your project, such as script compilation errors. They also alert you about actions the Editor takes automatically, such as replacing missing meta files, which can cause an issue somewhere else in your project. </p>
+
+<p>To help you debug your project, use the <a href="class-Debug.html">Debug</a> class to print your own messages to the Console. For example, you can print the value of a variable at certain points in your script to track how the value changes. </p>
+
+<h2>Console window interface</h2>
+
+<p>To open the Console, from Unity’s main menu go to <strong>Window</strong> &gt; <strong>General</strong> &gt; <strong>Console</strong>.</p>
+
+<figure>
+<img src="../uploads/Main/Console.png" alt="The Console window displays a series of error messages and a warning.">
+<figcaption>The Console window displays a series of error messages and a warning.</figcaption>
+</figure>
+
+<p>
+<strong>A</strong>. The Console toolbar has options to control how to display messages, and to <a href="#search">search and filter</a> messages.</p>
+
+<p>
+<strong>B</strong>. The More (⋮) menu has options to <a href="#console-menu">customize the Console window</a>. You can open log files, control how much of each message is visible in the list, and set stack trace options.</p>
+
+<p>
+<strong>C</strong>. The Console list displays an entry for each logged message. Select a message to display its entire text in the detail area. You can choose how many lines of each message to display here. For more information, refer to <a href="#console-menu">Log Entry</a>.</p>
+
+<p>
+<strong>D</strong>. The detail area displays the full text of the selected message. If you enable stack trace, the detail area displays references to specific lines in code files as clickable links.</p>
+
+<h2>Console toolbar options</h2>
+
+<p>The toolbar of the Console window has options to control how to display messages, and to search and filter messages.</p>
+
+<table>
+<colgroup>
+<col style="text-align:left;">
+<col style="text-align:left;">
+</colgroup>
+
+<thead>
+<tr>
+	<th style="text-align:left;">
+<strong>Property</strong>:</th>
+	<th style="text-align:left;">
+<strong>Description</strong>:</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td style="text-align:left;"><strong>Clear</strong></td>
+	<td style="text-align:left;">Removes any messages generated from your code but retains compiler errors.<br><br> Opens a dropdown menu with the following options: <ul>
+<li>
+<strong>Clear On Play</strong>: Clears the Console automatically whenever you enter Play mode.</li>
+<li>
+<strong>Clear on Build</strong>: Clears the Console when you build the Project.</li>
+<li>
+<strong>Clear on Recompile</strong>: Clears the Console when you recompile the Project. </li>
+</ul>
+</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><strong>Collapse</strong></td>
+	<td style="text-align:left;">Displays only the first instance of recurring error messages. <br><br>This is useful for runtime errors, such as null references, that are sometimes generated on each frame update.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><strong>Error Pause</strong></td>
+	<td style="text-align:left;">Pauses playback when you call <a href="../ScriptReference/Debug.LogError.html"><code>Debug.LogError</code></a> from a script. <br><br>Use this to freeze playback at a specific point in the execution and inspect the Scene. This option doesn’t pause playback when you call <a href="../ScriptReference/Debug.Log.html"><code>Debug.Log</code></a> from a script.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><strong>[Attach-to-Player]</strong></td>
+	<td style="text-align:left;">Opens a drop-down menu with options to connect to <a href="building-introduction.html">development Player builds</a> running on your local machine or other remote devices, and displays their Player logs in the Console. This option is labeled with the name of the currently connected Player instance, or as <strong>Editor</strong> if the Console isn’t connected to a Player. <br><br> <ul>
+<li>
+<strong>Player Logging</strong>: If the Console is connected to a built development Player, this enables Player logging for the build. Disable this option to suspend logging and to hide the rest of the options in this drop-down menu. Select any build listed below <strong>Player Logging</strong> to display its log in the Console window. </li>
+<li>
+<strong>Editor</strong>: If selected, indicates that the Console is currently displaying logs from the Unity Editor application rather than a Player build.</li>
+<li>
+<code>&lt;Enter IP&gt;</code>: Opens the <strong>Enter Player IP</strong> dialog, where you can specify the IP address of a development build on a remote device. To connect to the build, select <strong>Connect</strong> in the dialog, and add it to the list of development builds at the bottom of the drop-down menu.</li>
+<li> [DEVELOPMENT BUILDS]: Lists the available development builds. This includes autodetected builds, and those that you add using the <strong>Enter IP</strong> option.</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+
+<h2>
+<a name="search" aria-hidden="true"></a> Search and filter Console output</h2>
+
+<p>You can search Console messages for specific keywords from the Console search bar. As you type a search term, the Console filters messages to display only those that contain matching text. The Console highlights only the first match in the message text, and only if it’s in the visible part of the message.</p>
+
+<p>You can search for anything that appears in any Console message, including numerals and special characters. For example, you can search for the time the Console logged a message.</p>
+
+<p>The search looks for exact matches of what you type in the search bar. You can’t search for two different terms at once, or use common search engine operators.</p>
+
+<p>You can also filter Console messages by type. Click the buttons beside the search bar to toggle:</p>
+
+<table>
+<colgroup>
+<col style="text-align:left;">
+<col style="text-align:left;">
+</colgroup>
+
+<thead>
+<tr>
+	<th style="text-align:left;"><strong>Button</strong></th>
+	<th style="text-align:left;"><strong>Function</strong></th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td style="text-align:left;">
+<img src="../uploads/Main/ConsoleFilterMessage.png" alt="Messages switch"> <br><br> <strong>Messages switch</strong>
+</td>
+	<td style="text-align:left;">Displays the number of messages in the Console. Click to display or hide messages.</td>
+</tr>
+<tr>
+	<td style="text-align:left;">
+<img src="../uploads/Main/ConsoleFilterWarning.png" alt="Warnings switch"> <br><br> <strong>Warnings switch</strong>
+</td>
+	<td style="text-align:left;">Displays the number of warnings in the Console. Click to display or hide warnings.</td>
+</tr>
+<tr>
+	<td style="text-align:left;">
+<img src="../uploads/Main/ConsoleFilterError.png" alt="Errors switch"> <br><br> <strong>Errors switch</strong>
+</td>
+	<td style="text-align:left;">Displays the number of errors in the Console. Click to display or hide errors.</td>
+</tr>
+</tbody>
+</table>
+
+<h2>
+<a name="console-menu" aria-hidden="true"></a> Customize Console window</h2>
+
+<p>To customize the Console window, open the More (⋮) menu. It contains the following options:</p>
+
+<table>
+<colgroup>
+<col style="text-align:left;">
+<col style="text-align:left;">
+</colgroup>
+
+<thead>
+<tr>
+	<th style="text-align:left;"><strong>Option</strong></th>
+	<th style="text-align:left;"><strong>Function</strong></th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td style="text-align:left;"><strong>Open Player Log</strong></td>
+	<td style="text-align:left;">Opens the log file for the Player build. For more information about Player logs, refer to <a href="log-files.html#player">Player-related log locations</a>.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><strong>Open Editor Log</strong></td>
+	<td style="text-align:left;">Opens the log file for the Editor. For more information about Editor logs, refer to <a href="log-files.html#log-locations">Editor-related log locations</a>.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><strong>Show Timestamp</strong></td>
+	<td style="text-align:left;">Displays a timestamp on each Console message.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><strong>Log Entry</strong></td>
+	<td style="text-align:left;">Adjusts the line count for each Console entry. Each Console entry can be up to 10 lines long. <br><br> <strong>Note</strong>: The line count doesn’t affect the Console search function. If the matching text is on a hidden line, the search returns the message in the results, but doesn’t expand it to reveal or highlight the matching text.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><strong>Use Monospace font</strong></td>
+	<td style="text-align:left;">Displays Console messages in Monospace font.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><strong>Strip logging callstack</strong></td>
+	<td style="text-align:left;">Hides methods marked in script as <code>[HideInCallstack]</code> from the call stack in the detail area of a selected Console message. For more information, refer to <a href="../ScriptReference/HideInCallstackAttribute.html">HideInCallstackAttribute</a>.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><strong>Stack Trace Logging</strong></td>
+	<td style="text-align:left;">Controls the amount of detail in the stack trace information for Console messages and for log files. For more information, refer to <a href="stack-trace.html">Stack trace logging</a>.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><strong>Binding Console Logs</strong></td>
+	<td style="text-align:left;">Defines the logging level for the <a href="UIE-data-binding.html">binding system</a>. For more information about logging in the binding system, refer to <a href="UIE-runtime-binding-logging-levels.html">Define logging levels</a>.</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Additional resources</h2>
+
+<ul>
+<li><a href="debugging-and-diagnostics.html">Debugging and diagnostics</a></li>
+<li><a href="log-files.html">Log files reference</a></li>
+</ul>
+<div id="_content"></div>
+<div class="nextprev clear">
+<div class="icon tt left mr1" data-distance="-40|-30|top">
+<span class="prev"><a aria-label="go to the previous page" href="stack-trace.html"></a></span><div class="tip">Stack trace logging</div>
+</div>
+<div class="icon tt right" data-distance="-40|-30|top">
+<span class="next"><a aria-label="go to the next page" href="BackgroundTasksWindow.html"></a></span><div class="tip">Background Tasks window reference</div>
+</div>
+</div>
+</div>
+<div class="footer-wrapper"><div class="footer clear">
+<div class="copy">Copyright ©2005-2026 Unity Technologies. All rights reserved. Built from job ID 80548454. Built on: 2026-11-22.</div>
+<div class="menu">
+<a href="https://learn.unity.com/">Tutorials</a><a href="https://answers.unity3d.com">Community Answers</a><a href="https://support.unity3d.com/hc/en-us">Knowledge Base</a><a href="https://forum.unity3d.com">Forums</a><a href="https://unity3d.com/asset-store">Asset Store</a><a href="https://docs.unity3d.com/Manual/TermsOfUse.html">Terms of use</a><a href="https://unity.com/legal">Legal</a><a href="https://unity.com/legal/privacy-policy">Privacy Policy</a><a href="https://unity.com/legal/cookie-policy">Cookies</a><a href="https://unity.com/legal/docs-terms">Documentation Terms of Use</a><a href="https://unity.com/legal/do-not-sell-my-personal-information">Do Not Sell or Share My Personal Information</a><div id="ot-sdk-btn-container"><a id="ot-sdk-btn" class="ot-sdk-show-settings" href="javascript:void(0);">Your Privacy Choices (Cookie Settings)</a></div>
+</div>
+</div></div>
+</div></div></div>
+</div>
+</body>
+</html>
