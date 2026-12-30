@@ -1,0 +1,46 @@
+name: Unity 6.3 documentation audit
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/audit_unity_docs.py"
+      - ".github/workflows/unity-docs-audit.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: unity-6000-3-docs-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout documentation corpus
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install HTML parser
+        run: python -m pip install "beautifulsoup4>=4.12,<5"
+
+      - name: Compare Markdown with archived HTML and current Unity 6000.3 pages
+        run: python tools/audit_unity_docs.py --online-workers 4
+
+      - name: Upload audit report, including partial results on timeout
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unity-6000-3-docs-audit
+          path: audit-results/
+          if-no-files-found: warn
+          retention-days: 30
