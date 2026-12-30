@@ -13,7 +13,7 @@ permissions:
 
 concurrency:
   group: unity-6000-3-docs-audit
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   audit:
@@ -30,10 +30,10 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install HTML parser
-        run: python -m pip install "beautifulsoup4>=4.12,<5"
+      - name: Install text parsing dependencies
+        run: python -m pip install "beautifulsoup4>=4.12,<5" "markdown-it-py>=3,<5"
 
-      - name: Compare Markdown with archived HTML and current Unity 6000.3 pages
+      - name: Compare ordered visible text with archived HTML and current Unity 6000.3 pages
         run: python tools/audit_unity_docs.py --online-workers 4
 
       - name: Upload audit report, including partial results on timeout
