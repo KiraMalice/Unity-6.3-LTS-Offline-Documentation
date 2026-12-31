@@ -25,7 +25,7 @@ jobs:
       - name: Run V2 regression tests
         run: python -m unittest discover -s tools -p 'test_audit_unity_docs_v2.py' -v
       - name: Run read-only local audit
-        run: python tools/audit_unity_docs_v2.py --sample "${{ inputs.sample || '100' }}"
+        run: python tools/audit_unity_docs_v2.py --sample "${{ inputs.sample || '0' }}"
       - name: Upload results
         if: always()
         uses: actions/upload-artifact@v4
