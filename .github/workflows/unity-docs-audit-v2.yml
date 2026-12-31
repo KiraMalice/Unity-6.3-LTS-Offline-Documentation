@@ -1,0 +1,34 @@
+name: Unity documentation audit V2 (read-only)
+on:
+  workflow_dispatch:
+    inputs:
+      sample:
+        description: 'Number of pages (0 = full local corpus)'
+        required: false
+        default: '100'
+        type: string
+permissions:
+  contents: read
+jobs:
+  audit-v2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install parsing dependencies
+        run: python -m pip install "beautifulsoup4>=4.12,<5" "markdown-it-py>=3,<5"
+      - name: Run V2 regression tests
+        run: python -m unittest discover -s tools -p 'test_audit_unity_docs_v2.py' -v
+      - name: Run read-only local audit
+        run: python tools/audit_unity_docs_v2.py --sample "${{ inputs.sample || '100' }}"
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unity-docs-audit-v2
+          path: audit-results-v2/
+          if-no-files-found: warn
+          retention-days: 30
