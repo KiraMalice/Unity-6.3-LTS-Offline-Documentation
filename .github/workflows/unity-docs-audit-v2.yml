@@ -1,5 +1,7 @@
 name: Unity documentation audit V2 (read-only)
 on:
+  push:
+    branches: [audit-v2-validation]
   workflow_dispatch:
     inputs:
       sample:
