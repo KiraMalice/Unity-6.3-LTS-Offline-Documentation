@@ -29,7 +29,7 @@ REMOVE = ("script", "style", "noscript", "nav", "header", "footer",
           ".lang-switcher", ".version-number", "#scrollToFeedback")
 CONTENT = (".content-block > .content", ".content-block", "main article",
            "article", "main", "#content", ".content")
-FRONT = re.compile(r"\\A---[ \\t]*\\r?\\n.*?\\r?\\n---[ \\t]*\\r?\\n", re.S)
+FRONT = re.compile(r"\A---[ \t]*\r?\n.*?\r?\n---[ \t]*\r?\n", re.S)
 
 def document(raw: str | bytes, *, markdown: bool = False) -> BeautifulSoup:
     if markdown:
@@ -50,7 +50,7 @@ def document(raw: str | bytes, *, markdown: bool = False) -> BeautifulSoup:
 def canonical(soup: BeautifulSoup) -> dict:
     """Separate prose, headings, code, and tables; preserve C# <T> text."""
     def norm(s):
-        return " ".join(unicodedata.normalize("NFC", unescape(s).replace("\\xa0", " ")).split())
+        return " ".join(unicodedata.normalize("NFC", unescape(s).replace("\xa0", " ")).split())
     headings = [norm(t.get_text(" ", strip=True)) for t in soup.select("h1,h2,h3,h4,h5,h6")]
     code = [norm(t.get_text(" ", strip=False)) for t in soup.select("pre")]
     tables = [[norm(c.get_text(" ", strip=True)) for c in tr.select("th,td")]
@@ -117,14 +117,14 @@ def main():
         for i,key in enumerate(keys,1):
             row=audit_page(key,html.get(key),md.get(key))
             for flag in row["flags"]: counts[flag]+=1
-            if row["flags"]: f.write(json.dumps(row,ensure_ascii=False)+"\\n")
+            if row["flags"]: f.write(json.dumps(row,ensure_ascii=False)+"\n")
             if i%500==0: print(f"Processed {i}/{len(keys)}",flush=True)
     summary={"version":2,"generated_utc":datetime.now(timezone.utc).isoformat(),
              "html_pages":len(html),"markdown_pages":len(md),
              "processed":len(keys),"flag_counts":dict(counts),
              "online_check_skipped":True,"read_only":True,
              "note":"Content differences require review; no files were repaired."}
-    (out/"summary.json").write_text(json.dumps(summary,indent=2)+"\\n",encoding="utf-8")
+    (out/"summary.json").write_text(json.dumps(summary,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(summary,indent=2))
     return 0
 
