@@ -53,7 +53,7 @@ def canonical(soup: BeautifulSoup) -> dict:
         return " ".join(unicodedata.normalize("NFC", unescape(s).replace("\xa0", " ")).split())
     headings = [norm(t.get_text(" ", strip=True)) for t in soup.select("h1,h2,h3,h4,h5,h6")]
     code = [norm(t.get_text(" ", strip=False)) for t in soup.select("pre")]
-    tables = [[norm(c.get_text(" ", strip=True)) for c in tr.select("th,td")]
+    tables = [tuple(norm(c.get_text(" ", strip=True)) for c in tr.select("th,td"))
               for tr in soup.select("tr")]
     # Block structure is not treated as extra visible text. Compare rendered
     # visible text with formatting tokens removed by the HTML parser.
