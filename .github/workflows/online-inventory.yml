@@ -1,0 +1,57 @@
+name: Online documentation inventory
+on:
+  push:
+    branches: [online-inventory-audit]
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare inventories
+        run: |
+          python - <<'PY'
+          import urllib.request as u, xml.etree.ElementTree as E, gzip, json, pathlib, re
+          from urllib.parse import urlsplit, unquote
+          from collections import deque
+          out=pathlib.Path('inventory-results'); out.mkdir(exist_ok=True)
+          q=deque(['https://docs.unity.com/sitemap.xml']); seen=set(); urls=set(); errors=[]
+          while q:
+              url=q.popleft()
+              if url in seen: continue
+              seen.add(url)
+              try:
+                  with u.urlopen(u.Request(url,headers={'User-Agent':'Unity documentation inventory audit'}),timeout=60) as r: data=r.read()
+                  if data[:2]==b'\x1f\x8b': data=gzip.decompress(data)
+                  root=E.fromstring(data)
+                  locs=[x.text.strip() for x in root.findall('.//{*}loc') if x.text]
+                  if root.tag.endswith('sitemapindex'): q.extend(locs)
+                  elif root.tag.endswith('urlset'): urls.update(locs)
+                  else: raise ValueError(root.tag)
+              except Exception as e: errors.append([url,str(e)])
+          online={}
+          for url in sorted(urls):
+              p=unquote(urlsplit(url).path).rstrip('/')
+              m=re.fullmatch(r'/en-us/engine/6000\.3/(manual|script-reference)(?:/(.*))?',p)
+              if m:
+                  section='Manual' if m[1]=='manual' else 'ScriptReference'
+                  slug=m[2] or ('UnityManual' if section=='Manual' else 'index')
+                  online.setdefault(section+'/'+slug.removesuffix('.html').casefold(),[]).append(url)
+          offline={}
+          for section in ('Manual','ScriptReference'):
+              for p in pathlib.Path(section).rglob('*.html'):
+                  offline.setdefault(section+'/'+p.relative_to(section).with_suffix('').as_posix().casefold(),[]).append(str(p))
+          a=set(online); b=set(offline)
+          report={'sitemaps_attempted':len(seen),'sitemap_errors':errors,'online_urls_total':len(urls),'online_by_section':{s:sum(k.startswith(s+'/') for k in a) for s in ('Manual','ScriptReference')},'offline_by_section':{s:sum(k.startswith(s+'/') for k in b) for s in ('Manual','ScriptReference')},'direct_matches':len(a&b),'online_unmatched':len(a-b),'offline_unmatched':len(b-a),'status':'provisional: unmatched identities require redirect/alias verification; sitemap coverage not guaranteed'}
+          for name,obj in [('summary',report),('online',online),('offline',offline),('online-unmatched',{k:online[k] for k in sorted(a-b)}),('offline-unmatched',{k:offline[k] for k in sorted(b-a)})]:
+              (out/(name+'.json')).write_text(json.dumps(obj,indent=2))
+          print(json.dumps(report,indent=2))
+          if errors or not a or not b: raise SystemExit('Incomplete inventory discovery')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: online-offline-inventory
+          path: inventory-results/
